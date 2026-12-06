@@ -3,6 +3,29 @@
    and each block carries its own desktop rules in a nested @media. */
 
 @layer components {
+  /* ========== skip link ========== */
+  /* First thing in the page for keyboard users. It stays off screen until it
+     takes focus, then sits on top of the fixed top bar. */
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 60;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: var(--fs-mono-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--track-md);
+    translate: 0 -200%;
+
+    &:focus {
+      translate: 0 0;
+      outline-color: var(--accent);
+    }
+  }
+
   /* ========== top bar ========== */
   .topbar {
     position: fixed;
@@ -305,6 +328,7 @@
      screen readers) and starts the scroll, so without JavaScript the strip
      simply sits still. */
   .marquee {
+    position: relative;
     overflow: hidden;
     padding: 22px 0;
     background: var(--paper);
@@ -320,6 +344,28 @@
   }
   .marquee__track.is-running {
     animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee__track,
+  .marquee.is-paused .marquee__track {
+    animation-play-state: paused;
+  }
+
+  /* The pause button site.js adds once the strip starts moving. */
+  .marquee__toggle {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 8px;
+    padding: 6px 10px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    font-size: var(--fs-mono-xs);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
   }
 
   .marquee__group {
@@ -382,7 +428,10 @@
     font-size: var(--fs-mono-xs);
   }
 
+  /* Small inline links get vertical padding, which grows their tap area to
+     about 24px without moving the line. Same in the blocks below. */
   .stats__label a {
+    padding-block: 5px;
     text-decoration: underline;
     text-underline-offset: 3px;
 
@@ -425,6 +474,7 @@
     letter-spacing: var(--track-md);
 
     a {
+      padding-block: 5px;
       color: var(--ink);
       font-weight: 600;
     }
@@ -457,7 +507,10 @@
       padding: 36px 32px 28px;
     }
 
-    &:hover {
+    /* Keyboard focus inverts the card like hover does, so the accent
+       outline always sits on ink, where it is visible. */
+    &:hover,
+    &:has(a:focus-visible) {
       --card-bg: var(--ink);
       --card-fg: var(--paper);
       --card-muted: var(--on-ink-soft);
@@ -505,13 +558,14 @@
   .repo-card__meta a {
     position: relative;
     z-index: 1;
+    padding-block: 5px;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .repo-card__slash {
     margin: 0 4px;
-    color: var(--muted);
+    color: var(--card-muted);
     font-weight: 300;
   }
 
@@ -540,7 +594,8 @@
     font-size: 14px;
     transition: transform 0.25s ease;
   }
-  .repo-card:hover .repo-card__arrow {
+  .repo-card:hover .repo-card__arrow,
+  .repo-card:has(a:focus-visible) .repo-card__arrow {
     transform: rotate(-45deg);
   }
 
@@ -668,6 +723,9 @@
     margin-top: 28px;
     letter-spacing: var(--track-md);
 
+    a {
+      padding-block: 5px;
+    }
     a:hover {
       color: var(--ink);
     }
@@ -691,6 +749,14 @@
     padding-bottom: 14px;
     border-bottom: 1px solid var(--rule-soft);
     font-size: var(--fs-mono-xs);
+  }
+
+  /* The "//" prefix is decoration, so screen readers skip it (the second
+     content line gives it empty alt text). Same for the contact headings. */
+  .stack__heading::before,
+  .contact__heading::before {
+    content: "// ";
+    content: "// " / "";
   }
 
   .chips {
@@ -790,10 +856,14 @@
     letter-spacing: var(--track-sm);
   }
 
-  /* A <pre>, so the spacing in index.html is the spacing on screen. */
+  /* A <pre>, so the spacing in index.html is the spacing on screen. Lines
+     never wrap, since wrapping breaks the hand-aligned columns. On narrow
+     screens the panel scrolls sideways instead (tabindex in the markup lets
+     keyboard users scroll it too). */
   .terminal__body {
     padding: 24px 20px 28px;
-    white-space: pre-wrap;
+    overflow-x: auto;
+    white-space: pre;
 
     @media (width > 900px) {
       padding: 28px 32px 36px;
@@ -918,6 +988,15 @@
     color: var(--on-ink-muted);
     font-size: var(--fs-mono-xs);
     letter-spacing: var(--track-md);
+
+    a {
+      padding-block: 5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--paper);
+    }
   }
 
   /* ========== legal pages (privacy/) ========== */
@@ -985,5 +1064,38 @@
 
   .legal__back {
     margin-top: 56px;
+  }
+
+  /* ========== not found (404.html) ========== */
+  .notfound {
+    padding-top: 160px;
+  }
+
+  .notfound__title {
+    margin-top: 18px;
+    font-size: clamp(56px, 10vw, 128px);
+    line-height: 0.95;
+  }
+
+  .notfound__term {
+    margin-top: 40px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    background: var(--ink);
+    color: var(--term-out);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .notfound__back {
+    margin-top: 40px;
+
+    a {
+      padding-block: 5px;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 }

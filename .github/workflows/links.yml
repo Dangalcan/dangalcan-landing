@@ -1,0 +1,35 @@
+name: Check links
+
+# Every award and paper on the page links to its evidence, so a dead link
+# weakens a claim. Once a week this checks every link on every page and the
+# run fails if one is broken, which GitHub reports to the repository owner.
+# It never deploys anything.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # LinkedIn answers every automated request with status 999, so its
+      # links are left out rather than reported as broken every week.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --exclude 'linkedin\.com'
+            --root-dir ${{ github.workspace }}
+            index.html privacy/index.html 404.html
+          fail: true
