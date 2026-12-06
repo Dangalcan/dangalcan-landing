@@ -5,22 +5,46 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 fail=0
 
-# The published pages. Keep in sync with the copy step in .github/workflows/pages.yml.
-pages="index.html privacy/index.html"
+# The pages are every .html file outside scripts/. What gets published is
+# the copy step in .github/workflows/pages.yml, the one list of site files.
+pages=$(find . -name '*.html' -not -path './scripts/*' -not -path './.git/*' -not -path './_site/*' \
+  | sed 's|^\./||' | sort)
+published=$(grep -E '^ +cp -r .* _site/$' .github/workflows/pages.yml | sed -E 's/^ +cp -r //; s| _site/$||')
+[ -n "$published" ] || { echo "no copy step found in .github/workflows/pages.yml"; fail=1; }
+
+# 0. Everything the deploy copies exists, and every page is in the copy.
+for item in $published; do
+  [ -e "$item" ] || { echo "pages.yml copies $item, which does not exist"; fail=1; }
+done
+for page in $pages; do
+  case " $published " in
+    *" ${page%%/*} "*) ;;
+    *) echo "$page is not published, add it (or its folder) to the copy step in pages.yml"; fail=1 ;;
+  esac
+done
 
 # 1. Every local file a page references exists. Paths are relative to the
-#    page, and a link ending in / points at that folder's index.html.
+#    page, a path starting with / is relative to the site root (404.html),
+#    and a link ending in / points at that folder's index.html.
 for page in $pages; do
   dir=$(dirname "$page")
-  refs=$(grep -oE '(src|href)="[^"]*"' "$page" \
-    | sed -E 's/^[a-z]+="(.*)"$/\1/' \
+  refs=$(grep -oE '(src|srcset|href)="[^"]*"' "$page" \
+    | sed -E 's/^[a-z]+="([^" ]*).*"$/\1/' \
     | grep -vE '^(https?:|mailto:|#)' \
     | sort -u)
   for ref in $refs; do
-    target="$dir/$ref"
+    case "$ref" in
+      /*) target=".$ref" ;;
+      *) target="$dir/$ref" ;;
+    esac
     case "$ref" in */) target="${target}index.html" ;; esac
     [ -f "$target" ] || { echo "missing file referenced by $page: $ref"; fail=1; }
   done
+done
+
+# Every address in the sitemap is a page that exists.
+for loc in $(grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's|<loc>https?://[^/]+/?||; s|</loc>||'); do
+  [ -f "${loc}index.html" ] || [ -f "$loc" ] || { echo "sitemap.xml lists a missing page: /$loc"; fail=1; }
 done
 
 # 2. Every url() in the stylesheets points at a file that exists.
@@ -35,7 +59,7 @@ done
 # 3. Nothing loads from a third-party origin: fonts are vendored and there is
 #    no CDN. External <a href> links are navigation, so they are allowed.
 for page in $pages; do
-  if grep -nE 'src="https?://' "$page"; then
+  if grep -nE '(src|srcset)="https?://' "$page"; then
     echo "external src in $page"; fail=1
   fi
   # The canonical URL is the site's own address, not a resource it loads.
@@ -47,8 +71,13 @@ if grep -nE "url\(['\"]?https?://|@import" assets/css/*.css; then
   echo "external url() or @import in the stylesheets"; fail=1
 fi
 
-# 4. Markup conventions: no inline styles and no placeholder links.
+# 4. Markup conventions: no inline styles, no placeholder links, and every
+#    page carries the Content Security Policy that enforces rule 3 in the
+#    browser.
 for page in $pages; do
+  if ! grep -q 'http-equiv="Content-Security-Policy"' "$page"; then
+    echo "no Content-Security-Policy meta in $page (copy it from index.html)"; fail=1
+  fi
   if grep -n 'style="' "$page"; then
     echo "inline style in $page (add a class in components.css instead)"; fail=1
   fi
@@ -58,6 +87,6 @@ for page in $pages; do
 done
 
 if [ "$fail" -eq 0 ]; then
-  echo "all checks passed"
+  echo "all checks passed ($(echo $pages | wc -w) pages)"
 fi
 exit "$fail"

@@ -44,15 +44,37 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
+// ---------- copyright year ----------
+// The HTML carries the year it was last edited, so the page reads right
+// without JavaScript. This keeps it current after New Year.
+const year = document.querySelector('[data-year]');
+if (year) {
+  year.textContent = String(new Date().getFullYear());
+}
+
 // ---------- marquee ----------
 // One copy of the topics lives in the HTML. The scroll needs a second copy
 // to loop seamlessly; it is hidden from screen readers so they read it once.
-const marqueeTrack = document.querySelector('.marquee__track');
+// Moving content needs a way to stop it, so a pause button comes with it.
+const marquee = document.querySelector('.marquee');
+const marqueeTrack = marquee?.querySelector('.marquee__track');
 if (marqueeTrack && !reduceMotion) {
   const copy = marqueeTrack.firstElementChild.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
   marqueeTrack.append(copy);
   marqueeTrack.classList.add('is-running');
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'marquee__toggle label';
+  toggle.textContent = 'Pause';
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('is-paused');
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Play' : 'Pause';
+  });
+  marquee.append(toggle);
 }
 
 // ---------- reveal on scroll ----------

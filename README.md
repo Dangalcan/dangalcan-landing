@@ -7,18 +7,23 @@ GitHub Pages serves the files exactly as they are in this repository.
 
 ```
 index.html                  the page, semantic markup only (no style="")
-favicon.svg                 the "D" mark
+privacy/index.html          the privacy policy, linked from the footer
+404.html                    the page GitHub Pages shows for a missing address
+robots.txt, sitemap.xml     for search engines, list every page in the sitemap
+favicon.svg                 the "D" mark, the glyph drawn as a path
+apple-touch-icon.png        the home screen icon (180 x 180)
 assets/css/tokens.css       palette, fonts, type scale, spacing and the cascade layer order
 assets/css/base.css         reset, page background and shared primitives (.wrap, .section, .label, .display)
 assets/css/components.css   one block per area of the page, in page order, BEM class names
-assets/js/site.js           the two clocks, the marquee loop and the reveal on scroll
-assets/fonts/*.woff2        Space Grotesk, JetBrains Mono and Fraunces, latin subset, self-hosted
+assets/js/site.js           the two clocks, the footer year, the marquee loop and its pause button, the reveal on scroll
+assets/fonts/*.woff2        Space Grotesk, JetBrains Mono and Fraunces (weights 300 to 400 only), latin subset, self-hosted
 assets/fonts/OFL-*.txt      their licences (SIL OFL 1.1, redistributed with the files)
-assets/img/portrait.jpg     the hero illustration
+assets/img/portrait.*       the hero illustration, AVIF and WebP with the JPEG as fallback
 assets/img/og.png           the share image shown in link previews (1200 x 630)
 scripts/check.sh            static checks, run by CI before every deploy
-scripts/og/                 og.html, the source of the share image, and render.ps1, which renders it
+scripts/og/                 og.html and icon.html, the sources of the share image and the touch icon, and render.ps1
 .github/workflows/pages.yml deploy to GitHub Pages on every push to master
+.github/workflows/links.yml weekly check of every link on the site
 ```
 
 ## Working on it
@@ -36,8 +41,9 @@ Then open <http://127.0.0.1:8777>. Before pushing, run the same checks CI runs.
 bash scripts/check.sh
 ```
 
-They make sure every file the page or the stylesheets reference exists, that nothing loads
-from a third-party origin, and that there are no inline styles or placeholder links.
+They make sure every page is published and every file a page, the sitemap or the stylesheets
+reference exists, that nothing loads from a third-party origin, that every page carries the
+Content Security Policy, and that there are no inline styles or placeholder links.
 
 ## How the CSS is organised
 
@@ -73,14 +79,20 @@ date. The whole card is clickable through the title link. Add
 **Change the palette, fonts or spacing.** Edit `tokens.css`. To replace a font, drop the
 new `woff2` into `assets/fonts/`, add its licence, and update the `@font-face` block.
 
-**Change the share image.** Edit `scripts/og/og.html` and run `.\scripts\og\render.ps1`
-ender.ps1`
-from PowerShell. It renders the page with Edge to `assets/img/og.png` at 1200 x 630. LinkedIn
-caches previews, so after a change its Post Inspector can force a refresh.
+**Change the share image or the touch icon.** Edit `scripts/og/og.html` or
+`scripts/og/icon.html` and run `.\scripts\og\render.ps1` from PowerShell. It renders both pages
+with Edge, to `assets/img/og.png` at 1200 x 630 and `apple-touch-icon.png` at 180 x 180, then
+shrinks the PNG to a 128 colour palette if Python with Pillow is installed. LinkedIn caches
+previews, so after a change its Post Inspector can force a refresh.
 
-**Change the domain.** The site URL is written in four places in the `<head>` of
-`index.html`, the canonical link, `og:url`, `og:image` and the JSON-LD block. Change them
-together. Link previews need absolute URLs, so they cannot be relative.
+**Change the portrait.** Replace `assets/img/portrait.jpg` and make its AVIF and WebP copies,
+for example with Pillow (`Image.open(...).convert('L').save('portrait.avif', quality=60)`, and
+the same for `portrait.webp` with `quality=78`).
+
+**Change the domain.** The site URL is written in the `<head>` of `index.html` (the canonical
+link, the `og:` tags and the JSON-LD block), in the `<head>` of `privacy/index.html`, in
+`robots.txt` and in `sitemap.xml`. Change them together, `grep -rn dangalcan.com` finds them all.
+Link previews and sitemaps need absolute URLs, so they cannot be relative.
 
 **Keep every claim backed.** Awards and publications link to a public source, such as the
 handle of a paper or a DOI. A new claim gets its link at the same time it is added.
@@ -89,11 +101,20 @@ handle of a paper or a DOI. A new claim gets its link at the same time it is add
 `.section-head` inside, add its block to `components.css` in page order, and link it from
 `.topbar__nav` if it should be in the menu.
 
+**Add a page.** Put it in its own folder as `index.html`, copy the `<head>` of
+`privacy/index.html` (with the Content Security Policy), add the folder to the copy step in
+`.github/workflows/pages.yml` and a `<url>` to `sitemap.xml`. `check.sh` fails until the
+folder is in the copy step. `404.html` is the one page with root-relative URLs (`/assets/...`),
+because GitHub Pages serves it at whatever address was missing.
+
 ## Deploying
 
-`.github/workflows/pages.yml` runs `scripts/check.sh` on every push to `master`, copies
-`index.html`, `favicon.svg` and `assets/` into `_site/`, and publishes that to GitHub Pages.
-The README, the scripts and the workflows are not published.
+`.github/workflows/pages.yml` runs `scripts/check.sh` on every push to `master`, copies the
+site files into `_site/`, and publishes that to GitHub Pages. Its copy step is the one list of
+what gets published. The README, the scripts and the workflows are not.
+
+`.github/workflows/links.yml` checks every link on the site each Monday and fails if one is
+broken. LinkedIn is left out because it rejects automated requests.
 
 One-time setup in the repository is *Settings > Pages > Source = GitHub Actions*.
 `workflow_dispatch` re-runs the same deploy by hand.
@@ -104,8 +125,9 @@ apex pointing at GitHub Pages (`185.199.108.153` to `185.199.111.153`) and a `CN
 `www` to `dangalcan.github.io`. With the GitHub Actions source the domain comes from the
 settings, so the `CNAME` file in the repository is not needed for the deploy.
 
-The page links its assets with relative URLs, so it also works under a project path. Only
-the link-preview tags in the `<head>` use the absolute address, see *Change the domain*.
+The pages link their assets with relative URLs, so they also work under a project path. Only
+the link-preview tags, `robots.txt`, `sitemap.xml` and `404.html` use absolute addresses, see
+*Change the domain* and *Add a page*.
 
 ## Conventions worth keeping
 
@@ -113,14 +135,17 @@ the link-preview tags in the `<head>` use the absolute address, see *Change the 
   (repositories, account age) or a public result (the ETSII award, the CERN challenge).
   If a number cannot be checked, it does not go on the page.
 - **Fonts are vendored.** No Google Fonts request and no third-party origin. The check
-  script fails the deploy if one appears.
+  script fails the deploy if one appears, and the Content Security Policy in every page makes
+  the browser refuse one too.
 - **No inline styles.** Every visual decision lives in the stylesheets, so a change in one
   place reaches the whole page.
 - **Plain prose.** Text on the page avoids em dashes, semicolons and colons. Labels use the
   middle dot (·) as separator.
 - **Everything degrades.** With JavaScript off the page reads in full, the clocks show their
   placeholder and the marquee stands still. With `prefers-reduced-motion` there is no
-  animation and nothing starts hidden.
+  animation and nothing starts hidden. When the marquee moves, it has a pause button.
+- **Accessible by keyboard.** A skip link comes first, every card shows focus by inverting like
+  it does on hover, and decorative prefixes such as `//` are hidden from screen readers.
 
 ## Licence
 

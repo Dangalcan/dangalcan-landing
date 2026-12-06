@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Everything the page loads comes from this site. The policy makes the
+       browser enforce that, alongside the checks in scripts/check.sh. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Daniel Galván Cancio · PhD student &amp; software engineer</title>
   <meta name="description" content="Daniel Galván Cancio, PhD student and software engineer at the University of Seville. Service level agreements, LLM infrastructure and AI agents.">
   <meta name="theme-color" content="#f4f1ea">
@@ -12,6 +16,7 @@
   <link rel="canonical" href="https://dangalcan.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Daniel Galván Cancio">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://dangalcan.com/">
   <meta property="og:title" content="Daniel Galván Cancio · PhD student &amp; software engineer">
   <meta property="og:description" content="Software that keeps its promises, from SLAs to LLM infrastructure and AI agents.">
@@ -26,7 +31,8 @@
     "@type": "Person",
     "name": "Daniel Galván Cancio",
     "url": "https://dangalcan.com/",
-    "image": "https://dangalcan.com/assets/img/og.png",
+    "image": "https://dangalcan.com/assets/img/portrait.jpg",
+    "description": "PhD student and software engineer at the University of Seville working on service level agreements, LLM infrastructure and AI agents.",
     "jobTitle": "PhD student",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Seville" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Seville" },
@@ -45,7 +51,10 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- The name in the hero uses both Fraunces files, so both load early. -->
   <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -53,11 +62,13 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- ========== TOP BAR ========== -->
 <header class="topbar">
   <div class="topbar__brand">
     <span class="topbar__mark" aria-hidden="true">D</span>
-    <span>DANGALCAN<span class="topbar__suffix">&nbsp;/&nbsp;PORTFOLIO&nbsp;'26</span></span>
+    <span>DANGALCAN<span class="topbar__suffix">&nbsp;/&nbsp;PORTFOLIO</span></span>
   </div>
   <nav class="topbar__nav" aria-label="Sections">
     <a href="#work">Work</a>
@@ -71,7 +82,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- ========== HERO ========== -->
 <section class="hero">
@@ -88,8 +99,12 @@
 
       <figure class="portrait">
         <div class="portrait__frame">
-          <img src="assets/img/portrait.jpg" width="564" height="562" decoding="async"
-               alt="Black and white illustration of a hooded coder in sunglasses typing at a terminal">
+          <picture>
+            <source srcset="assets/img/portrait.avif" type="image/avif">
+            <source srcset="assets/img/portrait.webp" type="image/webp">
+            <img src="assets/img/portrait.jpg" width="564" height="562" decoding="async"
+                 alt="Black and white illustration of a hooded coder in sunglasses typing at a terminal">
+          </picture>
         </div>
         <span class="portrait__handle label">@DANGALCAN</span>
         <span class="portrait__status label">PhD student</span>
@@ -386,7 +401,7 @@
 
     <div class="stack">
       <div>
-        <h3 class="stack__heading label">// Languages</h3>
+        <h3 class="stack__heading label">Languages</h3>
         <ul class="chips">
           <li class="chip chip--solid">TypeScript</li>
           <li class="chip chip--solid">JavaScript</li>
@@ -396,7 +411,7 @@
           <li class="chip">HTML &amp; CSS</li>
         </ul>
 
-        <h3 class="stack__heading label">// Frameworks &amp; runtimes</h3>
+        <h3 class="stack__heading label">Frameworks &amp; runtimes</h3>
         <ul class="chips">
           <li class="chip">Node.js</li>
           <li class="chip">Express</li>
@@ -410,7 +425,7 @@
           <li class="chip">Selenium</li>
         </ul>
 
-        <h3 class="stack__heading label">// Infra &amp; tooling</h3>
+        <h3 class="stack__heading label">Infra &amp; tooling</h3>
         <ul class="chips">
           <li class="chip">Docker</li>
           <li class="chip">Kubernetes</li>
@@ -428,7 +443,7 @@
       </div>
 
       <div>
-        <h3 class="stack__heading label">// Operating principles</h3>
+        <h3 class="stack__heading label">Operating principles</h3>
         <ol>
           <li class="principle">
             <span class="principle__num label" aria-hidden="true">P/01</span>
@@ -481,7 +496,7 @@
         <span class="terminal__title">~/dangalcan · zsh · 92×24</span>
       </div>
       <!-- Whitespace inside <pre> is shown as is. -->
-      <pre class="terminal__body"><code><span class="terminal__prompt">$</span> <span class="terminal__cmd">whoami</span>
+      <pre class="terminal__body" tabindex="0"><code><span class="terminal__prompt">$</span> <span class="terminal__cmd">whoami</span>
   daniel.galvan, PhD student, software engineer and lifelong
   terminal dweller.
 
@@ -542,20 +557,20 @@
 
     <div class="contact__links">
       <div>
-        <h3 class="contact__heading label">// Profile</h3>
+        <h3 class="contact__heading label">Profile</h3>
         <ul>
           <li><a href="https://www.linkedin.com/in/daniel-galvan-cancio/">linkedin.com/in/daniel-galvan-cancio</a></li>
           <li><a href="https://www.credly.com/users/daniel-galvan-cancio">credly.com/users/daniel-galvan-cancio</a></li>
         </ul>
       </div>
       <div>
-        <h3 class="contact__heading label">// Code</h3>
+        <h3 class="contact__heading label">Code</h3>
         <ul>
           <li><a href="https://github.com/Dangalcan">github.com/Dangalcan</a></li>
         </ul>
       </div>
       <div>
-        <h3 class="contact__heading label">// Research</h3>
+        <h3 class="contact__heading label">Research</h3>
         <ul>
           <li><a href="https://orcid.org/0009-0006-8590-7331">orcid.org/0009-0006-8590-7331</a></li>
         </ul>
@@ -563,7 +578,8 @@
     </div>
 
     <footer class="footer label">
-      <span>© 2026 · Daniel Galván Cancio</span>
+      <span>© <span data-year>2026</span> · Daniel Galván Cancio</span>
+      <a href="privacy/">Privacy policy</a>
       <span>Designed &amp; built with care · No frameworks were harmed</span>
       <span data-clock="local">--:--:--</span>
     </footer>

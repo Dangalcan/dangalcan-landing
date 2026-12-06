@@ -21,10 +21,13 @@
   font-style: normal;
   font-display: swap;
 }
+/* Fraunces is cut down to the two weights the page uses, 300 (the italic
+   in display text) and 400, which saves about 20 KB. A heavier serif weight
+   needs the full font back from github.com/undercasetype/Fraunces. */
 @font-face {
   font-family: "Fraunces";
   src: url("../fonts/fraunces-var.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 300 400;
   font-style: normal;
   font-display: swap;
 }
@@ -33,7 +36,7 @@
 @font-face {
   font-family: "Fraunces";
   src: url("../fonts/fraunces-var-italic.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 300 400;
   font-style: italic;
   font-display: swap;
 }
@@ -68,8 +71,8 @@
     --sans: "Space Grotesk", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
     --serif: "Fraunces", "Times New Roman", serif;
-    --fs-mono-xs: 11px;
-    --fs-mono-sm: 12px;
+    --fs-mono-xs: 12px;
+    --fs-mono-sm: 13px;
     --track-xs: 0.02em;
     --track-sm: 0.08em;
     --track-md: 0.12em;
