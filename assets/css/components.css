@@ -919,4 +919,71 @@
     font-size: var(--fs-mono-xs);
     letter-spacing: var(--track-md);
   }
+
+  /* ========== legal pages (privacy/) ========== */
+  .legal__body {
+    max-width: 760px;
+    padding-top: 40px;
+    line-height: 1.65;
+    font-size: 17px;
+
+    p + p,
+    ul + p {
+      margin-top: 16px;
+    }
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--muted);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      padding: 1px 5px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule-soft);
+    }
+  }
+
+  .legal__title {
+    margin-top: 18px;
+    font-size: clamp(48px, 9vw, 88px);
+  }
+
+  .legal__meta {
+    margin-top: 18px;
+    margin-bottom: 40px;
+  }
+
+  .legal__heading {
+    margin-top: 44px;
+    margin-bottom: 12px;
+    font-family: var(--serif);
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .legal__list {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+
+    li {
+      padding-left: 18px;
+      position: relative;
+    }
+    li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+  }
+
+  .legal__back {
+    margin-top: 56px;
+  }
 }
