@@ -48,7 +48,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp -r index.html favicon.svg assets _site/
+          cp -r index.html favicon.svg assets privacy _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
