@@ -5,9 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 fail=0
 
-# The pages are every .html file outside scripts/. What gets published is
+# The pages are every .html file outside scripts/ and tests/. What gets published is
 # the copy step in .github/workflows/pages.yml, the one list of site files.
-pages=$(find . -name '*.html' -not -path './scripts/*' -not -path './.git/*' -not -path './_site/*' \
+pages=$(find . -name '*.html' -not -path './scripts/*' -not -path './tests/*' -not -path './.git/*' -not -path './_site/*' \
   | sed 's|^\./||' | sort)
 published=$(grep -E '^ +cp -r .* _site/$' .github/workflows/pages.yml | sed -E 's/^ +cp -r //; s| _site/$||')
 [ -n "$published" ] || { echo "no copy step found in .github/workflows/pages.yml"; fail=1; }

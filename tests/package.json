@@ -1,0 +1,12 @@
+{
+  "name": "dangalcan-landing-tests",
+  "private": true,
+  "description": "Browser tests for the site. The site itself has no dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
