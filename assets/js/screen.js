@@ -27,7 +27,7 @@ export class Screen {
   // Fits the grid to the size CSS gives the canvas. Returns true if it changed.
   resize() {
     const { canvas } = this;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, 3);
     const width = Math.round(canvas.clientWidth * ratio);
     const height = Math.round(canvas.clientHeight * ratio);
     if (!width || !height || (canvas.width === width && canvas.height === height && this.cols)) return false;

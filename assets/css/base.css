@@ -108,7 +108,8 @@
     align-items: stretch;
     width: fit-content;
     margin-bottom: 40px;
-    font-size: var(--fs-cmd);
+    /* The second size fits the longest command in the narrowest pages. */
+    font-size: min(var(--fs-cmd), 7.2vw);
     font-weight: 700;
     letter-spacing: var(--tight);
     line-height: 1.5;

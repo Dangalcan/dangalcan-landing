@@ -241,7 +241,7 @@ function alma(screen) {
 function cta(screen) {
   const THINGS = ['tape pools', 'storage classes', 'archive routes', 'mount policies', 'libraries', 'drives', 'tapes', 'requester rules', 'media types', 'admins'];
   const { cols, rows } = screen;
-  const wide = cols > 56;
+  const wide = cols > 50;
   const step = rows > 33 ? 3 : 2;
   const count = clamp(Math.floor((rows - 5) / step), 3, THINGS.length);
   const top = Math.max(1, Math.floor((rows - count * step - 2) / 2));

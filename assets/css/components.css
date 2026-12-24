@@ -29,8 +29,13 @@
     height: calc(var(--bar) + env(safe-area-inset-bottom));
     padding: 0 6px env(safe-area-inset-bottom);
     background: var(--accent);
+    /* On phones whose pixels do not add up to a whole height, the page showed
+       through under the bar. */
+    box-shadow: 0 4px 0 var(--accent);
     color: var(--ink);
-    font-size: 0.75rem;
+    /* Large text on a phone leaves a narrow page. The second size keeps every
+       section and both buttons in it. */
+    font-size: min(0.75rem, 3.4vw);
     font-weight: 500;
     line-height: var(--bar);
     white-space: nowrap;
@@ -43,7 +48,7 @@
     a,
     button {
       display: block;
-      padding-inline: 4px;
+      padding-inline: 0.33em;
       text-decoration: none;
 
       @media (width > 900px) {
@@ -101,7 +106,7 @@
     margin-left: auto;
 
     button {
-      min-width: 36px;
+      min-width: 3em;
     }
     button[aria-expanded="true"] {
       background: var(--ink);
