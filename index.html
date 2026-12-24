@@ -52,538 +52,347 @@
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <!-- The name in the hero uses both Fraunces files, so both load early. -->
-  <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/fraunces-var-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The whole site is set in this one file, so it loads early. -->
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ========== TOP BAR ========== -->
-<header class="topbar">
-  <div class="topbar__brand">
-    <span class="topbar__mark" aria-hidden="true">D</span>
-    <span>DANGALCAN<span class="topbar__suffix">&nbsp;/&nbsp;PORTFOLIO</span></span>
-  </div>
-  <nav class="topbar__nav" aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="topbar__clock">
-    <span class="topbar__dot" aria-hidden="true"></span>
-    <span data-clock="spain">--:--:-- · CET</span>
-  </div>
-</header>
+<!-- ========== STATUS BAR ========== -->
+<!-- The menu, dressed as the status line of tmux. site.js marks the section
+     on screen and adds the pause and shell buttons and the clock. -->
+<nav class="bar" aria-label="Sections">
+  <span class="bar__session" aria-hidden="true">[dangalcan]</span>
+  <ul class="bar__windows">
+    <li><a href="#home"><span class="bar__index" aria-hidden="true">0:</span>home</a></li>
+    <li><a href="#work"><span class="bar__index" aria-hidden="true">1:</span>work</a></li>
+    <li><a href="#stack"><span class="bar__index" aria-hidden="true">2:</span>stack</a></li>
+    <li><a href="#about"><span class="bar__index" aria-hidden="true">3:</span>about</a></li>
+    <li><a href="#contact"><span class="bar__index" aria-hidden="true">4:</span>contact</a></li>
+  </ul>
+  <span class="bar__tools"></span>
+</nav>
 
 <main id="main">
 
-<!-- ========== HERO ========== -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero__grid">
-      <div>
-        <p class="hero__eyebrow label">PhD student · software engineer</p>
-        <h1 class="hero__title display">
-          Daniel<br>
-          Galván<br>
-          <em>Cancio</em><span class="hero__stop">.</span>
-        </h1>
-      </div>
-
-      <figure class="portrait">
-        <div class="portrait__frame">
-          <picture>
-            <source srcset="assets/img/portrait.avif" type="image/avif">
-            <source srcset="assets/img/portrait.webp" type="image/webp">
-            <img src="assets/img/portrait.jpg" width="564" height="562" decoding="async"
-                 alt="Black and white illustration of a hooded coder in sunglasses typing at a terminal">
-          </picture>
-        </div>
-        <span class="portrait__handle label">@DANGALCAN</span>
-        <span class="portrait__status label">PhD student</span>
-      </figure>
-    </div>
-
-    <dl class="hero__meta label">
-      <div><dt>Based</dt><dd>Spain · CET</dd></div>
-      <div><dt>Focus</dt><dd>SLAs · LLM infra</dd></div>
-      <div><dt>Stack</dt><dd>TS · JS · Python</dd></div>
-      <div><dt>Status</dt><dd>Open to collaborations</dd></div>
-      <div><dt>On GitHub</dt><dd>Since 2021</dd></div>
-      <div><dt>Lang</dt><dd>ES · EN · FR</dd></div>
-    </dl>
-
-    <div class="lede">
-      <p class="label">// 01 · Intro</p>
-      <p class="lede__text">
-        I build <mark>software that keeps its promises</mark>, from service
-        level agreements to the infrastructure that serves language models.
-        My final degree project, SLA monitoring for chains of services, won
-        the ETSII 2025 award for the best final degree project in Software
-        Engineering. Right now I work on LEIA, AI assistants for software
-        engineering training, and on EOSC-ARENA, a Horizon Europe project on
-        agentic AI for research.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ========== MARQUEE ========== -->
-<div class="marquee display">
-  <div class="marquee__track">
-    <p class="marquee__group">
-      <span class="marquee__item">Software engineer</span>
-      <span class="marquee__item"><em>SLA</em> governance</span>
-      <span class="marquee__item">service chains</span>
-      <span class="marquee__item">LLM infrastructure</span>
-      <span class="marquee__item">AI <em>agents</em></span>
-      <span class="marquee__item"><em>Kubernetes</em></span>
-      <span class="marquee__item">open source</span>
-    </p>
-  </div>
-</div>
-
-<!-- ========== STATS ========== -->
-<section class="section section--flush" aria-label="In numbers">
-  <dl class="stats">
-    <div class="stats__item">
-      <dt class="stats__label label">Peer-reviewed papers · <a href="https://hdl.handle.net/11705/JCIS/2025/46">JCIS 2025</a> · <a href="https://hdl.handle.net/11705/JISBD/2026/108">JISBD 2026</a></dt>
-      <dd class="stats__value display">2</dd>
-    </div>
-    <div class="stats__item">
-      <dt class="stats__label label">CERN openlab · <a href="https://github.com/Dangalcan/Lunar-Lander-Reinforcement-Learning-Challenge">Lunar Lander RL challenge</a></dt>
-      <dd class="stats__value display">1<span class="stats__unit">st</span></dd>
-    </div>
-    <div class="stats__item">
-      <dt class="stats__label label">Best SE final degree project · <a href="https://www.informatica.us.es/docs/noticias/anuncios/2026/res-adj-premios-tfg-etsii_2026.pdf">ETSII 2025</a></dt>
-      <dd class="stats__value display">1<span class="stats__unit">st</span></dd>
-    </div>
-    <div class="stats__item">
-      <dt class="stats__label label">CERN · <a href="https://github.com/Dangalcan/LHCb-Data-Centre-Cooling-Control">LHCb cooling challenge</a></dt>
-      <dd class="stats__value display">2<span class="stats__unit">nd</span></dd>
-    </div>
+<!-- ========== HOME ========== -->
+<!-- neofetch prints a logo next to a few facts about the machine. Here the
+     logo is the portrait, which portrait.js redraws with characters. -->
+<section class="home" id="home">
+  <p class="cmd cmd--small" aria-hidden="true"><span class="cmd__at">~</span><span class="cmd__text">neofetch</span></p>
+  <h1 class="name"><span class="unseen">Daniel Galván Cancio</span><span class="name__line" aria-hidden="true">Daniel</span><span class="name__line" aria-hidden="true">Galván</span><span class="name__line" aria-hidden="true">Cancio</span></h1>
+  <picture class="portrait">
+    <source srcset="assets/img/portrait.avif" type="image/avif">
+    <source srcset="assets/img/portrait.webp" type="image/webp">
+    <img src="assets/img/portrait.jpg" width="564" height="562" decoding="async"
+         alt="Black and white illustration of a hooded coder in sunglasses">
+  </picture>
+  <dl class="fetch">
+    <div><dt>Role</dt><dd>PhD student, software engineer</dd></div>
+    <div><dt>Based</dt><dd>Spain, CET</dd></div>
+    <div><dt>Focus</dt><dd>SLAs, LLM infra</dd></div>
+    <div><dt>Stack</dt><dd>TS, JS, Python</dd></div>
+    <div><dt>Status</dt><dd>Open to collaborations</dd></div>
+    <div><dt>GitHub</dt><dd>Since 2021</dd></div>
+    <div><dt>Lang</dt><dd>ES, EN, FR</dd></div>
   </dl>
 </section>
 
-<!-- ========== WORK ========== -->
-<section class="section" id="work">
-  <div class="wrap">
-    <header class="section-head">
-      <div>
-        <p class="label">// 02 · Selected work</p>
-        <h2 class="section-head__title display">Repositories<br><em>&amp; experiments.</em></h2>
-      </div>
-      <p class="section-head__aside label">
-        Selected public work<br>
-        <a href="https://github.com/Dangalcan">github.com/Dangalcan</a>
-      </p>
-    </header>
+<!-- ========== INTRO ========== -->
+<section class="section intro">
+  <div>
+    <h2 class="cmd"><span class="unseen">Intro</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">cat intro.txt</span></h2>
+    <p class="lede out">
+      I build <mark>software that keeps its promises</mark>, from service
+      level agreements to the infrastructure that serves language models. My
+      final degree project, SLA monitoring for chains of services, won the
+      ETSII 2025 award for the best final degree project in Software
+      Engineering. Right now I work on LEIA, AI assistants for software
+      engineering training, and on EOSC-ARENA, a Horizon Europe project on
+      agentic AI for research.
+    </p>
+  </div>
+  <div>
+    <h2 class="cmd"><span class="unseen">Awards and papers</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">sort awards.txt</span></h2>
+    <ul class="awards out">
+      <li><b>1st</b> <a href="https://github.com/Dangalcan/Lunar-Lander-Reinforcement-Learning-Challenge">Lunar Lander RL challenge</a> <span>CERN openlab 2026</span></li>
+      <li><b>1st</b> <a href="https://www.informatica.us.es/docs/noticias/anuncios/2026/res-adj-premios-tfg-etsii_2026.pdf">Best SE final degree project</a> <span>ETSII 2025</span></li>
+      <li><b>2nd</b> <a href="https://github.com/Dangalcan/LHCb-Data-Centre-Cooling-Control">LHCb cooling challenge</a> <span>CERN 2026</span></li>
+      <li><b>doc</b> <a href="https://hdl.handle.net/11705/JCIS/2025/46">Peer-reviewed paper</a> <span>JCIS 2025</span></li>
+      <li><b>doc</b> <a href="https://hdl.handle.net/11705/JISBD/2026/108">Peer-reviewed paper</a> <span>JISBD 2026</span></li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Featured card. Same parts as a regular card, laid out in two columns. -->
-    <article class="repo-card repo-card--featured">
-      <div>
-        <p class="repo-card__pin label">Final degree project · Award</p>
-        <h3 class="repo-card__title display">
-          <a href="https://lucidchain.github.io/docs/">lucid chain<span class="repo-card__slash"> / </span><em>SLA chains</em></a>
-        </h3>
-        <p class="repo-card__desc">
-          Documentation, specifications and SLA monitoring for chains of
-          services, integrated with Governify. Published at JCIS 2025 and
-          awarded best Software Engineering final degree project at the ETSII.
-        </p>
-      </div>
-      <div>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="javascript">JavaScript</li>
+<!-- ========== WORK ========== -->
+<!-- One screen for all the projects. It stays in view and shows the animation
+     of the project being read. To add one, copy an <article>, write its
+     animation in assets/js/demos.js and put its name in data-demo. -->
+<section class="section" id="work">
+  <h2 class="cmd"><span class="unseen">Work</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">ls work/</span></h2>
+  <div class="work">
+    <div class="stage" hidden>
+      <p class="stage__line"><span class="stage__path"></span><span class="stage__count"></span></p>
+      <canvas class="stage__screen" aria-hidden="true"></canvas>
+      <p class="stage__line"><span class="stage__note"></span><span class="stage__tools"></span></p>
+    </div>
+    <div class="work__list">
+      <article class="project" id="lucid-chain" data-demo="chain" data-note="One slow service makes the whole chain late">
+        <h3><a href="https://lucidchain.github.io/docs/">lucid chain</a></h3>
+        <p>My final degree project. Documentation, specifications and SLA monitoring for chains of services, integrated with Governify. Published at JCIS 2025 and awarded best Software Engineering final degree project at the ETSII.</p>
+        <ul class="facts">
+          <li>JavaScript</li>
           <li><a href="https://hdl.handle.net/11705/JCIS/2025/46">JCIS 2025</a></li>
           <li><a href="https://www.informatica.us.es/docs/noticias/anuncios/2026/res-adj-premios-tfg-etsii_2026.pdf">ETSII award 2025</a></li>
         </ul>
-        <p class="repo-card__cta">View documentation <span class="repo-card__arrow" aria-hidden="true">↗</span></p>
-      </div>
-    </article>
+      </article>
 
-    <!-- Regular cards. To add one, copy an <article> and change the link,
-         the text, data-lang and the date. -->
-    <div class="repo-grid">
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://shoal.dangalcan.com">Shoal<span class="repo-card__slash">/</span><em>kubernetes desktop</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          A desktop app for Kubernetes clusters. Local clusters with kind or
-          k3d, resources, manifests, live logs, a terminal and port forwards
-          in one window, with sandboxed plugins. Electron, React and
-          TypeScript under the LGPL. Public beta for Windows and Linux.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="typescript">TypeScript</li>
-          <li><a href="https://github.com/Dangalcan/shoal">github.com/Dangalcan/shoal</a></li>
-          <li>Beta · Oct '26</li>
+      <article class="project" id="shoal" data-demo="shoal" data-note="They swim away from your pointer">
+        <h3><a href="https://shoal.dangalcan.com">shoal</a></h3>
+        <p>A desktop app for Kubernetes clusters. Local clusters with kind or k3d, resources, manifests, live logs, a terminal and port forwards in one window, with sandboxed plugins. Electron, React and TypeScript under the LGPL. Public beta for Windows and Linux.</p>
+        <ul class="facts">
+          <li>TypeScript</li>
+          <li><a href="https://github.com/Dangalcan/shoal">Source</a></li>
+          <li>Beta, Oct '26</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/alma-org">ALMA<span class="repo-card__slash">/</span><em>llm platform</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          The LLM-as-a-service platform of the University of Seville. I am its
-          lead developer and designed its architecture, and I also maintain it
-          and run its deployments.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="javascript">JavaScript</li>
-          <li>Updated · Sep '26</li>
+      <article class="project" id="alma" data-demo="alma" data-note="Many people, one platform, a few tokens at a time">
+        <h3><a href="https://github.com/alma-org">alma</a></h3>
+        <p>The LLM-as-a-service platform of the University of Seville. I am its lead developer and designed its architecture, and I also maintain it and run its deployments.</p>
+        <ul class="facts">
+          <li>JavaScript</li>
+          <li>Updated Sep '26</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://doi.org/10.5281/zenodo.22249599">CTA catalogue<span class="repo-card__slash">/</span><em>reconciliation</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          Git-based declarative configuration for the catalogue of the CERN
-          Tape Archive, built during my CERN openlab summer studentship. A
-          reconciler detects drift between the desired state kept in Git and
-          the live catalogue, and applies the difference.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="python">Python</li>
+      <article class="project" id="cta-catalogue" data-demo="cta" data-note="The live side drifts and gets put back">
+        <h3><a href="https://doi.org/10.5281/zenodo.22249599">cta catalogue</a></h3>
+        <p>Git-based declarative configuration for the catalogue of the CERN Tape Archive, built during my CERN openlab summer studentship. A reconciler detects drift between the desired state kept in Git and the live catalogue, and applies the difference.</p>
+        <ul class="facts">
+          <li>Python</li>
           <li>CERN openlab 2026</li>
           <li>Zenodo report</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/Dangalcan/Lunar-Lander-Reinforcement-Learning-Challenge">Lunar Lander<span class="repo-card__slash">/</span><em>reinforcement learning</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          My entry to the reinforcement learning challenge of the CERN openlab
-          Summer Student Programme. It finished first on the leaderboard with
-          a mean return of 289.28 over 100 fixed seeds, trained with PPO and
-          refined with an evolution strategy.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="python">Python</li>
+      <article class="project" id="lunar-lander" data-demo="lander" data-note="A simple autopilot, not the agent that won">
+        <h3><a href="https://github.com/Dangalcan/Lunar-Lander-Reinforcement-Learning-Challenge">lunar lander</a></h3>
+        <p>My entry to the reinforcement learning challenge of the CERN openlab Summer Student Programme. It finished first on the leaderboard with a mean return of 289.28 over 100 fixed seeds, trained with PPO and refined with an evolution strategy.</p>
+        <ul class="facts">
+          <li>Python</li>
           <li>1st place</li>
-          <li>Updated · Jul '26</li>
+          <li>Updated Jul '26</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/Dangalcan/LHCb-Data-Centre-Cooling-Control">LHCb cooling<span class="repo-card__slash">/</span><em>control</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          Cooling control for the LHCb data centre at CERN, built for a CERN
-          challenge where it finished second.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="python">Python</li>
-          <li>Updated · Aug '26</li>
+      <article class="project" id="lhcb-cooling" data-demo="lhcb" data-note="Point at a rack to heat it up">
+        <h3><a href="https://github.com/Dangalcan/LHCb-Data-Centre-Cooling-Control">lhcb cooling</a></h3>
+        <p>Cooling control for the LHCb data centre at CERN, built for a CERN challenge where it finished second.</p>
+        <ul class="facts">
+          <li>Python</li>
+          <li>2nd place</li>
+          <li>Updated Aug '26</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/Dangalcan/sla-wizard">sla-wizard<span class="repo-card__slash">/</span><em>plugins</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          A Node.js module that configures API gateways from SLAs written in
-          SLA4OAS. I implemented its plugin system and developed its plugins.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="javascript">JavaScript</li>
-          <li>Updated · Feb '26</li>
+      <article class="project" id="sla-wizard" data-demo="wizard" data-note="Each plan gets the requests it pays for">
+        <h3><a href="https://github.com/Dangalcan/sla-wizard">sla-wizard</a></h3>
+        <p>A Node.js module that configures API gateways from SLAs written in SLA4OAS. I implemented its plugin system and developed its plugins.</p>
+        <ul class="facts">
+          <li>JavaScript</li>
+          <li>Updated Feb '26</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/Dangalcan/collector-events">collector-events<span class="repo-card__slash">/</span><em>lucidchain</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          An extension of Bluejay for SLA metrics on chains of services. I
-          added the lucidchain event type, which audits six issue indicators
-          on Redmine and iTop.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="javascript">JavaScript</li>
-          <li>Updated · May '25</li>
+      <article class="project" id="collector-events" data-demo="collector" data-note="Every event moves one of six indicators">
+        <h3><a href="https://github.com/Dangalcan/collector-events">collector-events</a></h3>
+        <p>An extension of Bluejay for SLA metrics on chains of services. I added the lucidchain event type, which audits six issue indicators on Redmine and iTop.</p>
+        <ul class="facts">
+          <li>JavaScript</li>
+          <li>Updated May '25</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/Dangalcan/leia-runner">leia-runner<span class="repo-card__slash">/</span><em>alma</em></a>
-          </h3>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          A fork of the LEIA runner that adds a new model provider backed by
-          the ALMA LLM cluster.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="javascript">JavaScript</li>
-          <li>Updated · Oct '26</li>
+      <article class="project" id="leia-runner" data-demo="runner" data-note="Same conversation, another model behind it">
+        <h3><a href="https://github.com/Dangalcan/leia-runner">leia-runner</a></h3>
+        <p>A fork of the LEIA runner that adds a new model provider backed by the ALMA LLM cluster.</p>
+        <ul class="facts">
+          <li>JavaScript</li>
+          <li>Updated Oct '26</li>
         </ul>
       </article>
 
-      <article class="repo-card">
-        <div class="repo-card__head">
-          <h3 class="repo-card__title">
-            <a href="https://github.com/Dangalcan/uvlhub">uvlhub<span class="repo-card__slash">/</span><em>feature models</em></a>
-          </h3>
-          <span class="repo-card__pin label">Pinned</span>
-          <span class="repo-card__arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="repo-card__desc">
-          A repository of feature models in UVL format, integrated with Zenodo
-          and flamapy and developed by DiversoLab. In my fork I extended its CLI
-          so the tests run on Firefox and Chromium and added an integration with
-          Selenium Hub. That work earned me honors in the course.
-        </p>
-        <ul class="repo-card__meta label">
-          <li class="repo-card__lang" data-lang="python">Python</li>
+      <article class="project" id="uvlhub" data-demo="uvlhub" data-note="Every phone this feature model allows">
+        <h3><a href="https://github.com/Dangalcan/uvlhub">uvlhub</a></h3>
+        <p>A repository of feature models in UVL format, integrated with Zenodo and flamapy and developed by DiversoLab. In my fork I extended its CLI so the tests run on Firefox and Chromium and added an integration with Selenium Hub. That work earned me honors in the course.</p>
+        <ul class="facts">
+          <li>Python</li>
           <li>Graduated with honors</li>
-          <li>Updated · Oct '25</li>
+          <li>Updated Oct '25</li>
         </ul>
       </article>
     </div>
-
-    <p class="work-foot label">
-      <span>// More on github.com/Dangalcan</span>
-      <a href="https://github.com/Dangalcan?tab=repositories">↳ View all repositories</a>
-    </p>
   </div>
+  <p class="more"><a href="https://github.com/Dangalcan?tab=repositories">All repositories on github.com/Dangalcan</a></p>
 </section>
 
 <!-- ========== STACK ========== -->
 <section class="section section--alt" id="stack">
-  <div class="wrap">
-    <header class="section-head">
-      <div>
-        <p class="label">// 03 · Toolbox</p>
-        <h2 class="section-head__title display">The tools I<br><em>reach for first.</em></h2>
-      </div>
-      <p class="section-head__aside label">From public repos<br>and current work</p>
-    </header>
-
-    <div class="stack">
-      <div>
-        <h3 class="stack__heading label">Languages</h3>
-        <ul class="chips">
-          <li class="chip chip--solid">TypeScript</li>
-          <li class="chip chip--solid">JavaScript</li>
-          <li class="chip chip--solid">Python</li>
-          <li class="chip">Bash</li>
-          <li class="chip">SQL</li>
-          <li class="chip">HTML &amp; CSS</li>
-        </ul>
-
-        <h3 class="stack__heading label">Frameworks &amp; runtimes</h3>
-        <ul class="chips">
-          <li class="chip">Node.js</li>
-          <li class="chip">Express</li>
-          <li class="chip">React</li>
-          <li class="chip">Electron</li>
-          <li class="chip">Flask</li>
-          <li class="chip">pandas</li>
-          <li class="chip">Vitest</li>
-          <li class="chip">pytest</li>
-          <li class="chip">Playwright</li>
-          <li class="chip">Selenium</li>
-        </ul>
-
-        <h3 class="stack__heading label">Infra &amp; tooling</h3>
-        <ul class="chips">
-          <li class="chip">Docker</li>
-          <li class="chip">Kubernetes</li>
-          <li class="chip">Slurm</li>
-          <li class="chip">vLLM</li>
-          <li class="chip">LiteLLM</li>
-          <li class="chip">Nginx</li>
-          <li class="chip">Caddy</li>
-          <li class="chip">GitHub Actions</li>
-          <li class="chip">Linux</li>
-          <li class="chip">MongoDB</li>
-          <li class="chip">Redis</li>
-          <li class="chip">SQLite</li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="stack__heading label">Operating principles</h3>
-        <ol>
-          <li class="principle">
-            <span class="principle__num label" aria-hidden="true">P/01</span>
-            <div>
-              <h4 class="principle__title display">Fewer dependencies, more self-hosting.</h4>
-              <p class="principle__text">Each dependency is a promise someone else has to keep. Prefer what ships with the platform, and host the rest yourself.</p>
-            </div>
+  <div class="stack">
+    <div>
+      <h2 class="cmd"><span class="unseen">Toolbox</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">tree toolbox/</span></h2>
+      <ul class="tree out">
+          <li>
+            <h3>languages/</h3>
+            <ul>
+              <li><strong>TypeScript</strong></li>
+              <li><strong>JavaScript</strong></li>
+              <li><strong>Python</strong></li>
+              <li>Bash</li>
+              <li>SQL</li>
+              <li>HTML &amp; CSS</li>
+            </ul>
           </li>
-          <li class="principle">
-            <span class="principle__num label" aria-hidden="true">P/02</span>
-            <div>
-              <h4 class="principle__title display">No numbers nobody measured.</h4>
-              <p class="principle__text">A claim like twice as fast needs the experiment behind it. Without one, describe what the system does instead of the improvement.</p>
-            </div>
+          <li>
+            <h3>frameworks/</h3>
+            <ul>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>React</li>
+              <li>Electron</li>
+              <li>Flask</li>
+              <li>pandas</li>
+              <li>Vitest</li>
+              <li>pytest</li>
+              <li>Playwright</li>
+              <li>Selenium</li>
+            </ul>
           </li>
-          <li class="principle">
-            <span class="principle__num label" aria-hidden="true">P/03</span>
-            <div>
-              <h4 class="principle__title display">Optimize for the next reader.</h4>
-              <p class="principle__text">Including (especially) future me, three months from now, who has forgotten everything and just wants to ship one fix.</p>
-            </div>
+          <li>
+            <h3>infra/</h3>
+            <ul>
+              <li>Docker</li>
+              <li>Kubernetes</li>
+              <li>Slurm</li>
+              <li>vLLM</li>
+              <li>LiteLLM</li>
+              <li>Nginx</li>
+              <li>Caddy</li>
+              <li>GitHub Actions</li>
+              <li>Linux</li>
+              <li>MongoDB</li>
+              <li>Redis</li>
+              <li>SQLite</li>
+            </ul>
           </li>
-          <li class="principle">
-            <span class="principle__num label" aria-hidden="true">P/04</span>
-            <div>
-              <h4 class="principle__title display">Ship small, ship often.</h4>
-              <p class="principle__text">Tiny green CIs beat large red ones. A merged hundred-line PR is worth ten thousand-line drafts in a stale branch.</p>
-            </div>
-          </li>
-        </ol>
+      </ul>
+    </div>
+    <div>
+      <h2 class="cmd"><span class="unseen">Operating principles</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">man dangalcan</span></h2>
+      <div class="man out">
+        <p class="man__edge" aria-hidden="true"><span>DANGALCAN(7)</span><span>DANGALCAN(7)</span></p>
+        <h3>Name</h3>
+        <p>dangalcan, PhD student, software engineer and lifelong terminal dweller</p>
+        <h3>Principles</h3>
+        <dl>
+          <dt>Fewer dependencies, more self-hosting</dt>
+          <dd>Each dependency is a promise someone else has to keep. Prefer what ships with the platform, and host the rest yourself.</dd>
+          <dt>No numbers nobody measured</dt>
+          <dd>A claim like twice as fast needs the experiment behind it. Without one, describe what the system does instead of the improvement.</dd>
+          <dt>Optimize for the next reader</dt>
+          <dd>Including (especially) future me, three months from now, who has forgotten everything and just wants to ship one fix.</dd>
+          <dt>Ship small, ship often</dt>
+          <dd>Tiny green CIs beat large red ones. A merged hundred-line PR is worth ten thousand-line drafts in a stale branch.</dd>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== ABOUT (terminal) ========== -->
+<!-- ========== ABOUT ========== -->
 <section class="section" id="about">
-  <div class="wrap">
-    <header class="section-head">
-      <div>
-        <p class="label">// 04 · Who</p>
-        <h2 class="section-head__title display">A short<br><em>self-introduction.</em></h2>
-      </div>
-      <p class="section-head__aside label">$ whoami</p>
-    </header>
-
-    <figure class="terminal">
-      <div class="terminal__bar" aria-hidden="true">
-        <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
-        <span class="terminal__title">~/dangalcan · zsh · 92×24</span>
-      </div>
-      <!-- Whitespace inside <pre> is shown as is. -->
-      <pre class="terminal__body" tabindex="0"><code><span class="terminal__prompt">$</span> <span class="terminal__cmd">whoami</span>
-  daniel.galvan, PhD student, software engineer and lifelong
-  terminal dweller.
-
-<span class="terminal__prompt">$</span> <span class="terminal__cmd">cat</span> <span class="terminal__arg">about.txt</span>
-  I build software around service level agreements and the
-  infrastructure behind them. I contribute to open source projects
-  on the side and treat side projects as a way to keep learning in
-  public.
-
-<span class="terminal__prompt">$</span> <span class="terminal__cmd">cat</span> <span class="terminal__arg">education.txt</span>
-  PhD in Computer Engineering, University of Seville, in progress
-  Master in Software Engineering: Cloud, Data Engineering and
-    IT Management, University of Seville
-  Degree in Software Engineering, University of Seville
-
-<span class="terminal__prompt">$</span> <span class="terminal__cmd">cat</span> <span class="terminal__arg">experience.txt</span>
-  now   EOSC-ARENA, Horizon Europe project on generative and agentic
-        AI for research. Service level agreements for LLM services
-        and agents.
-  now   LEIA, AI assistants for software engineering training.
-  now   ALMA, the LLM-as-a-service platform of the University of
-        Seville. Lead developer and architect, maintainer and in
-        charge of its deployments.
-  2026  CERN openlab summer student, Geneva. Git-based declarative
-        configuration for the CERN Tape Archive (CTA) catalogue.
-        1st in the Lunar Lander RL challenge and 2nd in the LHCb
-        cooling challenge.
-  2026  sla-wizard. Implemented its plugin system and developed its
-        plugins, which configure the gateways of ALMA.
-  2025  Lucid Chain, final degree project. SLA monitoring for chains
-        of services with Governify. Published at JCIS 2025 and
-        awarded best Software Engineering final degree project at
-        the ETSII.
-
-<span class="terminal__prompt">$</span> <span class="terminal__cmd">ls</span> <span class="terminal__arg">~/interests/</span>
-  sla-governance/     service-chains/      llm-infrastructure/
-  kubernetes/         developer-tooling/   ai-in-education/
-
-<span class="terminal__prompt">$</span> <span class="terminal__cmd">cat</span> <span class="terminal__arg">availability.txt</span>
-  Open to research collaborations on SLAs, LLM infrastructure and
-  AI agents. Remote friendly. Spanish time zone (CET).
-
-<span class="terminal__prompt">$</span> <span class="terminal__cursor"></span></code></pre>
-    </figure>
+  <div class="about">
+    <div>
+      <h2 class="cmd"><span class="unseen">Experience</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">git log --graph</span></h2>
+      <ol class="log">
+        <li>
+          <p class="log__ref"><b>now</b> <span>(HEAD, phd)</span></p>
+          <h3>EOSC-ARENA</h3>
+          <p>Horizon Europe project on generative and agentic AI for research. Service level agreements for LLM services and agents.</p>
+        </li>
+        <li>
+          <p class="log__ref"><b>now</b></p>
+          <h3>LEIA</h3>
+          <p>AI assistants for software engineering training.</p>
+        </li>
+        <li>
+          <p class="log__ref"><b>now</b></p>
+          <h3>ALMA</h3>
+          <p>The LLM-as-a-service platform of the University of Seville. Lead developer and architect, maintainer and in charge of its deployments.</p>
+        </li>
+        <li class="log__side">
+          <p class="log__ref"><b>2026</b> <span>(geneva)</span></p>
+          <h3>CERN openlab summer student</h3>
+          <p>Git-based declarative configuration for the CERN Tape Archive (CTA) catalogue. 1st in the Lunar Lander RL challenge and 2nd in the LHCb cooling challenge.</p>
+        </li>
+        <li>
+          <p class="log__ref"><b>2026</b></p>
+          <h3>sla-wizard</h3>
+          <p>Implemented its plugin system and developed its plugins, which configure the gateways of ALMA.</p>
+        </li>
+        <li>
+          <p class="log__ref"><b>2025</b> <span>(tag best-se-project)</span></p>
+          <h3>Lucid Chain</h3>
+          <p>Final degree project. SLA monitoring for chains of services with Governify. Published at JCIS 2025 and awarded best Software Engineering final degree project at the ETSII.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="about__side">
+      <h2 class="cmd"><span class="unseen">Education</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">cat education.txt</span></h2>
+      <ul class="plain out">
+        <li><b>PhD in Computer Engineering</b> University of Seville, in progress</li>
+        <li><b>Master in Software Engineering</b> Cloud, Data Engineering and IT Management, University of Seville</li>
+        <li><b>Degree in Software Engineering</b> University of Seville</li>
+      </ul>
+      <h2 class="cmd"><span class="unseen">Interests</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">ls ~/interests</span></h2>
+      <ul class="folders out">
+        <li>sla-governance/</li>
+        <li>service-chains/</li>
+        <li>llm-infrastructure/</li>
+        <li>kubernetes/</li>
+        <li>developer-tooling/</li>
+        <li>ai-in-education/</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- ========== CONTACT ========== -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="contact__label label">// 05 · Contact</p>
-    <h2 class="contact__title display">Let's<br>build <em>something</em><br>good.</h2>
-
-    <a class="contact__cta" href="https://www.linkedin.com/in/daniel-galvan-cancio/">
-      Start a conversation
-      <span class="contact__arrow" aria-hidden="true">↗</span>
-    </a>
-
-    <div class="contact__links">
-      <div>
-        <h3 class="contact__heading label">Profile</h3>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/daniel-galvan-cancio/">linkedin.com/in/daniel-galvan-cancio</a></li>
-          <li><a href="https://www.credly.com/users/daniel-galvan-cancio">credly.com/users/daniel-galvan-cancio</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="contact__heading label">Code</h3>
-        <ul>
-          <li><a href="https://github.com/Dangalcan">github.com/Dangalcan</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="contact__heading label">Research</h3>
-        <ul>
-          <li><a href="https://orcid.org/0009-0006-8590-7331">orcid.org/0009-0006-8590-7331</a></li>
-        </ul>
-      </div>
+<section class="section section--ink contact" id="contact">
+  <h2 class="cmd"><span class="unseen">Contact</span><span class="cmd__at" aria-hidden="true">~</span><span class="cmd__text" aria-hidden="true">echo hola</span></h2>
+  <canvas class="banner" aria-hidden="true" hidden></canvas>
+  <div class="contact__body">
+    <div>
+      <p class="contact__text">Open to research collaborations on SLAs, LLM infrastructure and AI agents. Remote friendly. Spanish time zone (CET).</p>
+      <a class="go" href="https://www.linkedin.com/in/daniel-galvan-cancio/">Start a conversation</a>
     </div>
-
-    <footer class="footer label">
-      <span>© <span data-year>2026</span> · Daniel Galván Cancio</span>
-      <a href="privacy/">Privacy policy</a>
-      <span>Designed &amp; built with care · No frameworks were harmed</span>
-      <span data-clock="local">--:--:--</span>
-    </footer>
+    <ul class="links">
+      <li><span>linkedin</span> <a href="https://www.linkedin.com/in/daniel-galvan-cancio/">daniel-galvan-cancio</a></li>
+      <li><span>github</span> <a href="https://github.com/Dangalcan">Dangalcan</a></li>
+      <li><span>orcid</span> <a href="https://orcid.org/0009-0006-8590-7331">0009-0006-8590-7331</a></li>
+      <li><span>credly</span> <a href="https://www.credly.com/users/daniel-galvan-cancio">daniel-galvan-cancio</a></li>
+    </ul>
   </div>
+  <footer class="foot">
+    <span>© <span data-year>2026</span> Daniel Galván Cancio</span>
+    <a href="privacy/">Privacy policy</a>
+  </footer>
 </section>
 
 </main>

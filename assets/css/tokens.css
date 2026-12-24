@@ -1,43 +1,19 @@
-/* Design tokens: fonts, palette, type scale and layout.
+/* Design tokens: font, palette, type scale and layout.
    To change how the page looks, start here. Components only read these
-   properties, so a value changed here changes everywhere it is used. */
+   properties, and so do the character screens (see assets/js/looks.js). */
 
 /* Cascade order for the whole site. Later layers win regardless of
    selector specificity, so components never need !important. */
 @layer tokens, base, components, utilities;
 
-/* ---------- fonts (vendored, latin subset, SIL OFL 1.1) ---------- */
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-var.woff2") format("woff2");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* ---------- font (vendored, latin subset, SIL OFL 1.1) ----------
+   One family for everything. All its weights are the same width, so a letter
+   can change weight without moving the ones next to it. */
 @font-face {
   font-family: "JetBrains Mono";
   src: url("../fonts/jetbrains-mono-var.woff2") format("woff2");
   font-weight: 100 800;
   font-style: normal;
-  font-display: swap;
-}
-/* Fraunces is cut down to the two weights the page uses, 300 (the italic
-   in display text) and 400, which saves about 20 KB. A heavier serif weight
-   needs the full font back from github.com/undercasetype/Fraunces. */
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-var.woff2") format("woff2");
-  font-weight: 300 400;
-  font-style: normal;
-  font-display: swap;
-}
-/* A real italic, so <em> in display text is not a slanted copy of the roman.
-   Drop this block to go back to the browser's synthetic oblique. */
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-var-italic.woff2") format("woff2");
-  font-weight: 300 400;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -48,50 +24,36 @@
     --paper: #f4f1ea;
     --paper-2: #ebe7dd;
     --muted: #5a574f;
-    --accent: #d6ff3a;  /* high-vis, used sparingly */
-    --live: #1aa657;    /* the "online" dot in the top bar */
+    --accent: #d6ff3a;  /* only on ink or behind ink, it cannot be read on paper */
 
     /* tones derived from the palette */
-    --grid: color-mix(in oklab, var(--ink) 6%, transparent);
-    --rule-faint: color-mix(in oklab, var(--ink) 10%, transparent);
-    --rule-soft: color-mix(in oklab, var(--ink) 14%, transparent);
-    --on-ink-rule: color-mix(in oklab, var(--paper) 22%, transparent);
-    --on-ink-muted: color-mix(in oklab, var(--paper) 55%, transparent);
-    --on-ink-soft: color-mix(in oklab, var(--paper) 72%, transparent);
+    --rule: color-mix(in oklab, var(--ink) 18%, transparent);
+    --on-ink-soft: color-mix(in oklab, var(--paper) 72%, var(--ink));
+    --on-ink-rule: color-mix(in oklab, var(--paper) 24%, var(--ink));
 
-    /* terminal panel */
-    --term-bar: #161616;
-    --term-border: #2a2a2a;
-    --term-dot: #4a4a4a;
-    --term-title: #888;
-    --term-arg: #9aa0a6;
-    --term-out: #cfd2d6;
+    /* greys of the character screens */
+    --screen-mid: #a09d95;
+    --screen-dim: #5b5954;
+    --screen-faint: #2e2d2b;
+    --screen-code: #3a3936;  /* the source code in the dark parts of the portrait */
 
     /* type */
-    --sans: "Space Grotesk", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
-    --serif: "Fraunces", "Times New Roman", serif;
-    --fs-mono-xs: 12px;
-    --fs-mono-sm: 13px;
-    --track-xs: 0.02em;
-    --track-sm: 0.08em;
-    --track-md: 0.12em;
-    --track-lg: 0.18em;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    --fs-small: 0.8125rem;
+    --fs-body: 1rem;
+    --fs-lead: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem);
+    --fs-title: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+    --fs-cmd: clamp(1.375rem, 1rem + 1.4vw, 2.125rem);
+    --tight: -0.045em;
 
-    /* layout. The main breakpoint is 900px, where components switch to
-       their desktop layout with @media (width > 900px). Custom media queries
-       are not supported natively yet, so the number is repeated there. The
-       only other one is 480px, for the top bar's brand suffix. */
-    --page-max: 1280px;
-    --gutter: clamp(20px, 5vw, 32px);
-    --section-pad: 80px;
-    --topbar-offset: 40px;  /* extra scroll on anchor jumps so the two-row bar on phones covers nothing */
-  }
+    /* layout. The main breakpoint is 900px, where components switch to their
+       desktop layout with @media (width > 900px). */
+    --gutter: clamp(20px, 4vw, 64px);
+    --section-pad: clamp(72px, 10vw, 144px);
+    --bar: 40px;
 
-  @media (width > 900px) {
-    :root {
-      --section-pad: 120px;
-      --topbar-offset: 0px;  /* the 120px section padding already clears the bar */
+    @media (width <= 900px) {
+      --bar: 48px;
     }
   }
 }

@@ -25,12 +25,14 @@ done
 
 # 1. Every local file a page references exists. Paths are relative to the
 #    page, a path starting with / is relative to the site root (404.html),
-#    and a link ending in / points at that folder's index.html.
+#    a link ending in / points at that folder's index.html, and what comes
+#    after a # is a place inside the page.
 for page in $pages; do
   dir=$(dirname "$page")
   refs=$(grep -oE '(src|srcset|href)="[^"]*"' "$page" \
     | sed -E 's/^[a-z]+="([^" ]*).*"$/\1/' \
     | grep -vE '^(https?:|mailto:|#)' \
+    | sed 's/#.*//' \
     | sort -u)
   for ref in $refs; do
     case "$ref" in
@@ -53,6 +55,13 @@ for css in assets/css/*.css; do
   for ref in $(grep -oE "url\(['\"]?[^)'\"]+" "$css" | sed -E "s/url\(['\"]?//" | sort -u); do
     case "$ref" in http:* | https:* | data:*) continue ;; esac
     [ -f "$dir/$ref" ] || { echo "missing file referenced by $css: $ref"; fail=1; }
+  done
+done
+
+# Every module a script imports exists.
+for js in assets/js/*.js; do
+  for ref in $(grep -oE "from '\./[^']+'" "$js" | sed -E "s/from '\.\/|'//g" | sort -u); do
+    [ -f "assets/js/$ref" ] || { echo "missing module imported by $js: $ref"; fail=1; }
   done
 done
 
