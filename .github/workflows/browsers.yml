@@ -1,0 +1,67 @@
+name: Test in browsers
+
+# Opens the site in Chromium, Firefox and WebKit, the engine of Safari, on a
+# desktop and on two emulated phones, and tries what it does. The tests are in
+# tests/. It runs on every pull request and never deploys anything.
+#
+# WebKit runs twice. On macOS it draws text and pictures the way Safari does,
+# but GitHub is sometimes short of those machines and cancels the job before it
+# starts. When that happens and WebKit on Linux passes, that is enough to merge.
+#
+# Each run keeps a report with a picture of every section in every browser, at
+# the bottom of its page under Artifacts.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Chromium, browser: chromium, projects: --project=chromium --project=android, os: ubuntu-latest, report: chromium }
+          - { name: Firefox, browser: firefox, projects: --project=firefox, os: ubuntu-latest, report: firefox }
+          - { name: WebKit on Linux, browser: webkit, projects: --project=webkit --project=iphone, os: ubuntu-latest, report: webkit-linux }
+          - { name: WebKit on macOS, browser: webkit, projects: --project=webkit --project=iphone, os: macos-latest, report: webkit-macos }
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Install Playwright
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Test
+        run: npx playwright test ${{ matrix.projects }}
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.report }}
+          path: tests/playwright-report
+          retention-days: 14

@@ -28,8 +28,10 @@ assets/fonts/               JetBrains Mono, latin subset, self-hosted, with its 
 assets/img/portrait.*       the picture the portrait is traced from, AVIF and WebP with the JPEG as fallback
 assets/img/og.png           the share image shown in link previews (1200 x 630)
 scripts/check.sh            static checks, run by CI before every deploy
+tests/                      browser tests, with Playwright, the only part of the repository with a dependency
 scripts/og/                 og.html and icon.html, the sources of the share image and the touch icon, and render.ps1
 .github/workflows/pages.yml deploy to GitHub Pages on every push to master
+.github/workflows/browsers.yml  the browser tests, on every pull request
 .github/workflows/links.yml weekly check of every link on the site
 ```
 
@@ -61,6 +63,32 @@ bash scripts/check.sh
 They make sure every page is published and every file a page, the sitemap or the stylesheets
 reference exists, that nothing loads from a third-party origin, that every page carries the
 Content Security Policy, and that there are no inline styles or placeholder links.
+
+## Testing in browsers
+
+`tests/` opens the site in Chromium, Firefox and WebKit, the engine of Safari, and in an emulated
+Pixel and iPhone. The tests load every page and look for errors and sideways scrolling, check that
+each animation is drawn and moves, fly the lander, use the shell and the pause button, and read the
+page with reduced motion and without JavaScript. They look at behaviour and not at pixels, because
+everything moves.
+
+`.github/workflows/browsers.yml` runs them on every pull request. Its reports, under *Artifacts* on
+the page of the run, have a picture of every section in every browser. WebKit runs on Linux and on
+macOS. GitHub is sometimes short of macOS machines and cancels that job before it starts, and then
+WebKit on Linux passing is enough to merge.
+
+To run the tests locally, with Node installed:
+
+```bash
+cd tests
+npm ci
+npx playwright install
+npx playwright test
+```
+
+`npx playwright test --project=firefox` runs a single browser. An emulated iPhone is WebKit with the
+size and touch of a phone, which is close to Safari but not the same, so a big change still deserves
+a look on a real one. New projects go in the `PROJECTS` list at the top of `tests/site.spec.js`.
 
 ## How the CSS is organised
 
