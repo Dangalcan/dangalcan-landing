@@ -43,16 +43,19 @@ export class Stage {
     this.demo = demo;
     this.path.textContent = path;
     this.count.textContent = count;
+    this.caption = note;
     this.note.textContent = note;
     this.noise = 1;
+    this.flying = false;
     this.start();
   }
 
   start() {
     if (!this.demo) return;
     this.frame = demos[this.demo](this.screen);
-    this.flying = false;
-    this.offer();
+    // This also runs when the screen changes size, which must not end a flight.
+    if (this.flying) this.frame.play(true);
+    else this.offer();
     if (!motion.paused) return;
     // With motion off, a moment from the middle of the animation stands still.
     for (let i = 0; i < 90; i++) this.frame(1 / 15, null);
@@ -108,7 +111,8 @@ export class Stage {
     if (motion.paused) motion.toggle();
     this.flying = true;
     this.frame.play(true);
-    this.note.textContent = 'Arrow keys turn and burn. Land gently on the lime strip';
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    this.note.textContent = touch ? 'Land on the lime' : 'Use the arrow keys. Land on the lime strip';
     this.offer();
     this.tools.lastElementChild.focus({ preventScroll: true });
   }
@@ -117,6 +121,7 @@ export class Stage {
     if (!this.flying) return;
     this.flying = false;
     this.frame.play(false);
+    this.note.textContent = this.caption;
     this.offer();
   }
 
