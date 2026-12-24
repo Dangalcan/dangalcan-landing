@@ -19,6 +19,11 @@
 
 @layer tokens {
   :root {
+    /* There is one palette. "only" keeps Chrome on Android from darkening the
+       page by itself, which turns the lime green and leaves the screens as
+       they were. */
+    color-scheme: only light;
+
     /* palette */
     --ink: #0a0a0a;
     --paper: #f4f1ea;

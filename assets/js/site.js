@@ -51,15 +51,24 @@ for (const element of all('.cmd, .out')) arrivals.observe(element);
 
 // ---------- the name ----------
 // Every weight of the font is equally wide, so letters can lose weight around
-// the pointer, and in a wave that goes by now and then, without moving.
+// the pointer, and in a wave that goes by now and then, without moving. They do
+// it in steps, because each new weight makes the browser lay the name out again
+// and draw letters it has not drawn before, which slow phones cannot keep up.
+const STEP = 50;
 const name = one('.name');
 if (name) {
-  const letters = all('.name__line > span').map((element, i) => ({ element, row: Math.floor(i / 6), column: i % 6, weight: 800 }));
+  const letters = all('.name__line > span').map((element, i) => ({ element, row: Math.floor(i / 6), column: i % 6, weight: 800, shown: 800 }));
   let clock = -3;
   let pointer = null;
   window.addEventListener('pointermove', (event) => { pointer = event; });
+  // A finger leaves when it is lifted. Without this, the letters it went over
+  // would stay thin.
+  root.addEventListener('pointerleave', () => { pointer = null; });
   const rest = () => {
-    for (const letter of letters) letter.element.style.fontWeight = '';
+    for (const letter of letters) {
+      letter.element.style.fontWeight = '';
+      letter.shown = 800;
+    }
   };
   motion.onChange((paused) => { if (paused) rest(); });
   animate(name, 30, (seconds) => {
@@ -77,7 +86,10 @@ if (name) {
       }
       const goal = 800 - 700 * Math.max(near, wave * 0.8);
       letter.weight += (goal - letter.weight) * Math.min(1, seconds * 9);
-      letter.element.style.fontWeight = Math.round(letter.weight);
+      const weight = Math.round(letter.weight / STEP) * STEP;
+      if (weight === letter.shown) continue;
+      letter.shown = weight;
+      letter.element.style.fontWeight = weight;
     }
   });
 }

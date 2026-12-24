@@ -198,6 +198,54 @@ test('links lead to their section', async ({ page }) => {
   await expect(page.locator('.bar a[aria-current]')).toContainText('work');
 });
 
+// Phones set to large text give the page fewer pixels than any phone has.
+test.describe('on a narrow page', () => {
+  test.use({ viewport: { width: 280, height: 560 } });
+
+  test('everything fits', async ({ page }) => {
+    await open(page, '/');
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(extra, 'the page scrolls sideways').toBeLessThanOrEqual(0);
+    const hidden = await page.locator('.bar__windows').evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(hidden, 'the status bar cuts a section').toBeLessThanOrEqual(0);
+  });
+});
+
+// Real touches and forced dark mode can only be asked for in Chromium.
+test.describe('Chrome on a phone', () => {
+  test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || !isMobile);
+
+  test('the name gets its weight back after a touch', async ({ page, context }) => {
+    await open(page, '/');
+    const letter = page.locator('.name__line').nth(1).locator('span').nth(2);
+    const weight = () => letter.evaluate((element) => Number(getComputedStyle(element).fontWeight));
+    const { x, y, height } = await letter.boundingBox();
+    const devtools = await context.newCDPSession(page);
+    const finger = (type, ...touchPoints) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints });
+    await finger('touchStart', { x, y: y + height / 2 });
+    for (let i = 1; i < 5; i++) await finger('touchMove', { x: x + i * 6, y: y + height / 2 });
+    await finger('touchEnd');
+    await page.waitForTimeout(500);
+    await expect.poll(weight, 'the letter stays thin').toBe(800);
+  });
+
+  test('the colours stay as they are when Chrome darkens pages', async ({ page, context }) => {
+    await open(page, '/');
+    // The colours only change when they are painted, so this looks at a point
+    // of the status bar and another of the page.
+    const { width, height } = page.viewportSize();
+    const points = async () => Promise.all([height - 40, 4].map(async (y) => {
+      const shot = await page.screenshot({ clip: { x: width - 4, y, width: 1, height: 1 } });
+      return shot.toString('base64');
+    }));
+    const before = await points();
+    const devtools = await context.newCDPSession(page);
+    await devtools.send('Emulation.setAutoDarkModeOverride', { enabled: true });
+    await page.waitForTimeout(300);
+    expect(await points()).toEqual(before);
+  });
+});
+
 test.describe('with reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
