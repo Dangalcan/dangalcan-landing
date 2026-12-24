@@ -192,7 +192,10 @@ if (stageRoot) {
       stage.show({ demo: dataset.demo, path: `work/${id}`, count: `${current + 1}/${projects.length}`, note: dataset.note });
     };
     window.addEventListener('scroll', follow, { passive: true });
-    window.addEventListener('resize', follow);
+    // A change of size moves the text, and that must not end a flight.
+    window.addEventListener('resize', () => {
+      if (!stage.flying) follow();
+    });
     follow();
   } else {
     stage.show(stageRoot.dataset);
