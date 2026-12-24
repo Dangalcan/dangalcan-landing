@@ -20,7 +20,10 @@ function Render-Page($name, $out, $size) {
   if (Test-Path $out) { Remove-Item $out }
   # Edge prints harmless warnings on stderr, so they go to a log file instead
   # of being treated as errors by PowerShell.
-  $edgeArgs = @('--headless=new', '--disable-gpu', '--hide-scrollbars', "--user-data-dir=`"$profileDir`"",
+  # og.html draws the portrait with the site's own modules, which need access to
+  # local files, and reduced motion makes it a finished drawing from the start.
+  $edgeArgs = @('--headless=new', '--disable-gpu', '--hide-scrollbars',
+    '--allow-file-access-from-files', '--force-prefers-reduced-motion', "--user-data-dir=`"$profileDir`"",
     "--window-size=$size", '--virtual-time-budget=3000', "--screenshot=`"$out`"", $page)
   Start-Process -FilePath $edge -ArgumentList $edgeArgs -Wait -WindowStyle Hidden `
     -RedirectStandardError (Join-Path $env:TEMP 'og-render-edge.log')

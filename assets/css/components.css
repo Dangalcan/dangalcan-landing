@@ -4,1098 +4,829 @@
 
 @layer components {
   /* ========== skip link ========== */
-  /* First thing in the page for keyboard users. It stays off screen until it
-     takes focus, then sits on top of the fixed top bar. */
   .skip-link {
     position: fixed;
     top: 8px;
     left: 8px;
-    z-index: 60;
-    padding: 10px 14px;
+    z-index: 30;
+    padding: 10px 16px;
     background: var(--ink);
-    color: var(--paper);
-    font-family: var(--mono);
-    font-size: var(--fs-mono-sm);
-    text-transform: uppercase;
-    letter-spacing: var(--track-md);
+    color: var(--accent);
     translate: 0 -200%;
 
     &:focus {
       translate: 0 0;
-      outline-color: var(--accent);
     }
   }
 
-  /* ========== top bar ========== */
-  .topbar {
+  /* ========== status bar ========== */
+  .bar {
     position: fixed;
-    inset: 0 0 auto;
-    z-index: 50;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "brand clock"
-      "nav   nav";
-    align-items: center;
-    gap: 10px 16px;
-    padding: 14px var(--gutter);
-    background: color-mix(in oklab, var(--paper) 82%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule-faint);
-    font-family: var(--mono);
-    font-size: var(--fs-mono-sm);
-    letter-spacing: var(--track-xs);
+    inset: auto 0 0;
+    z-index: 20;
+    display: flex;
+    align-items: stretch;
+    height: calc(var(--bar) + env(safe-area-inset-bottom));
+    padding: 0 6px env(safe-area-inset-bottom);
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: var(--bar);
+    white-space: nowrap;
 
     @media (width > 900px) {
-      display: flex;
-      justify-content: space-between;
-      padding-block: 18px;
+      padding-inline: var(--gutter);
+      font-size: 0.875rem;
+    }
+
+    a,
+    button {
+      display: block;
+      padding-inline: 4px;
+      text-decoration: none;
+
+      @media (width > 900px) {
+        padding-inline: 1ch;
+      }
+    }
+    a:hover,
+    button:hover {
+      background: var(--ink);
+      color: var(--accent);
+    }
+    :focus-visible {
+      outline-offset: -4px;
     }
   }
 
-  .topbar__brand {
-    grid-area: brand;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
-  }
-
-  /* "/ PORTFOLIO '26" only fits next to the clock from 480px up. */
-  .topbar__suffix {
+  .bar__session,
+  .bar__index,
+  .bar__clock,
+  .bar__word {
     display: none;
 
-    @media (width > 480px) {
+    @media (width > 900px) {
       display: inline;
     }
   }
-
-  .topbar__mark {
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: var(--fs-mono-xs);
+  .bar__session {
+    margin-right: 1ch;
     font-weight: 700;
   }
 
-  /* On phones the links drop to a second row instead of disappearing. */
-  .topbar__nav {
-    grid-area: nav;
+  .bar__windows {
     display: flex;
-    gap: 28px;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
-    text-transform: uppercase;
 
-    a {
-      position: relative;
-      padding: 4px 0;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 0.2s ease;
-    }
+    /* tmux marks the current window with an asterisk. The space for it is
+       always there, so nothing moves when it changes. */
     a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1px;
-      background: var(--ink);
-      transition: width 0.25s ease;
+      content: " ";
+      white-space: pre;
     }
-    a:hover {
-      color: var(--ink);
+    a[aria-current] {
+      font-weight: 800;
     }
-    a:hover::after {
-      width: 100%;
+    a[aria-current]::after {
+      content: "*";
+      content: "*" / "";
     }
   }
 
-  .topbar__clock {
-    grid-area: clock;
+  .bar__tools {
     display: flex;
-    white-space: nowrap;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
+    margin-left: auto;
+
+    button {
+      min-width: 36px;
+    }
+    button[aria-expanded="true"] {
+      background: var(--ink);
+      color: var(--accent);
+    }
+  }
+  .bar__clock {
+    padding-left: 1ch;
   }
 
-  .topbar__dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--live);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); }
-    70% { box-shadow: 0 0 0 8px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
-  }
-
-  /* ========== hero ========== */
-  .hero {
-    padding: 160px 0 80px;
-  }
-
-  .hero__grid {
+  /* ========== home ========== */
+  .home {
+    container-type: inline-size;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-    align-items: end;
+    gap: 20px;
+    padding: 20px var(--gutter) 0;
 
     @media (width > 900px) {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 64px;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      gap: 0 clamp(24px, 4vw, 72px);
+      min-height: min(calc(100svh - var(--bar)), 1200px);
+      padding: 36px 0 44px var(--gutter);
+    }
+
+    .cmd {
+      margin-bottom: 0;
     }
   }
 
-  .hero__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 36px;
-  }
-  .hero__eyebrow::before {
-    content: "";
-    width: 32px;
-    height: 1px;
-    background: var(--ink);
+  /* Three names of six letters in a font where every letter is as wide as the
+     next, so they stack into a block. Six letters are 3.6em before tightening. */
+  .name {
+    display: grid;
+    font-size: min(calc(100cqi / 3.44), 24svh);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.94;
+    white-space: nowrap;
+    user-select: none;
+
+    @media (width > 900px) {
+      align-self: center;
+      font-size: min(13.2cqi, 20.5svh, 240px);
+    }
   }
 
-  .hero__title {
-    margin-bottom: 28px;
-    font-size: clamp(64px, 9vw, 148px);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-  }
-
-  /* The full stop after the name, with a bar that swipes in under it. */
-  .hero__stop {
-    position: relative;
+  .name__line > span {
     display: inline-block;
   }
-  .hero__stop::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 8px;
-    z-index: -1;
-    height: 8px;
-    background: var(--ink);
-    transform: scaleX(0);
-    transform-origin: left;
-    animation: swipe 1.1s cubic-bezier(0.7, 0.2, 0.2, 1) 0.4s forwards;
+  .js:not(.still) .name__line > span {
+    animation: appear 1ms calc(var(--i) * 45ms + 0.7s) both;
+  }
+  @keyframes appear {
+    from { opacity: 0; }
   }
 
-  @keyframes swipe {
-    to { transform: scaleX(1); }
-  }
-
-  .hero__meta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--rule-soft);
-    letter-spacing: var(--track-sm);
-
-    dd {
-      margin-top: 6px;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 18px;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: -0.01em;
-    }
-
-    @media (width > 900px) {
-      grid-template-columns: repeat(3, auto);
-      gap: 32px 56px;
-    }
-  }
-
-  /* ========== portrait ========== */
   .portrait {
     position: relative;
-    width: 100%;
-    max-width: 320px;
-    aspect-ratio: 1 / 1;
-    justify-self: start;
+    display: block;
+    aspect-ratio: 1;
+    margin-inline: calc(-1 * var(--gutter));
 
     @media (width > 900px) {
-      max-width: 460px;
-      justify-self: end;
+      grid-area: 1 / 2 / 4 / 3;
+      aspect-ratio: auto;
+      margin: -36px 0 -44px;
     }
-  }
 
-  .portrait__frame {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    background: var(--ink);
-    filter: contrast(1.05);
-
-    img {
+    img,
+    canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
+    }
+    img {
       object-fit: cover;
-      filter: grayscale(1) contrast(1.15);
-      mix-blend-mode: screen;
-      opacity: 0.96;
+      object-position: 78% 0;
+      filter: grayscale(1) contrast(1.2);
+    }
+    /* The picture stays for screen readers, under the drawing. */
+    canvas + img,
+    img:has(+ canvas) {
+      opacity: 0;
     }
   }
 
-  .portrait__handle {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    padding: 8px 12px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: var(--fs-mono-xs);
-    letter-spacing: var(--track-md);
-  }
-
-  .portrait__status {
-    position: absolute;
-    bottom: -22px;
-    left: -16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: var(--paper);
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    font-size: var(--fs-mono-xs);
-    letter-spacing: var(--track-sm);
-
-    @media (width > 900px) {
-      left: -22px;
-    }
-  }
-  .portrait__status::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: var(--ink);
-  }
-
-  /* ========== lede ========== */
-  .lede {
+  .fetch {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
-    margin-top: 90px;
-    padding-top: 28px;
-    border-top: 1px solid var(--rule-soft);
+    gap: 2px 32px;
+    font-size: 0.9375rem;
 
     @media (width > 900px) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-      gap: 48px;
+      grid-template-columns: repeat(2, max-content);
+    }
+
+    div {
+      display: grid;
+      grid-template-columns: 8ch 1fr;
+    }
+    dt {
+      font-weight: 800;
     }
   }
 
-  .lede__text {
-    font-family: var(--serif);
-    font-size: clamp(20px, 1.9vw, 28px);
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    text-wrap: pretty;
+  /* ========== intro ========== */
+  .intro {
+    display: grid;
+    gap: 72px;
+
+    @media (width > 900px) {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(48px, 7vw, 120px);
+    }
+  }
+
+  .lede {
+    max-width: 46ch;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
 
     mark {
-      padding: 0 6px;
+      padding: 0.1em 0.3em;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
       background: var(--ink);
-      color: var(--paper);
+      color: var(--accent);
     }
   }
 
-  /* ========== marquee ========== */
-  /* index.html holds one copy of the topics. site.js clones it (hidden from
-     screen readers) and starts the scroll, so without JavaScript the strip
-     simply sits still. */
-  .marquee {
-    position: relative;
-    overflow: hidden;
-    padding: 22px 0;
-    background: var(--paper);
-    border-block: 1px solid var(--ink);
-    font-size: clamp(36px, 5vw, 72px);
-    line-height: normal;
-    white-space: nowrap;
-  }
+  .awards {
+    border-bottom: 1px solid var(--rule);
 
-  .marquee__track {
-    display: flex;
-    width: max-content;
-  }
-  .marquee__track.is-running {
-    animation: marquee 38s linear infinite;
-  }
-  .marquee:hover .marquee__track,
-  .marquee.is-paused .marquee__track {
-    animation-play-state: paused;
-  }
-
-  /* The pause button site.js adds once the strip starts moving. */
-  .marquee__toggle {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 8px;
-    padding: 6px 10px;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    font-size: var(--fs-mono-xs);
-    cursor: pointer;
-
-    &:hover {
-      background: var(--ink);
-      color: var(--paper);
+    li {
+      display: grid;
+      grid-template-columns: 6ch 1fr;
+      align-items: baseline;
+      padding-block: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    b {
+      font-weight: 800;
+    }
+    a {
+      justify-self: start;
+    }
+    span {
+      grid-column: 2;
+      color: var(--muted);
+      font-size: var(--fs-small);
     }
   }
 
-  .marquee__group {
-    display: flex;
-  }
-
-  .marquee__item {
-    padding-left: 32px;
-  }
-  .marquee__item::after {
-    content: "✱";
-    content: "✱" / "";
-    margin: 0 32px 0 64px;
-    color: var(--muted);
-    font-style: normal;
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ========== stats strip ========== */
-  .stats {
+  /* ========== work ========== */
+  .work {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-block: 1px solid var(--ink);
 
     @media (width > 900px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 5vw, 88px);
     }
   }
 
-  /* <dt> comes first in the markup for screen readers; column-reverse puts
-     the big number on top. */
-  .stats__item {
+  /* The screen comes first in the markup, so on phones it sits on top and the
+     text goes by under it. On desktop it moves to the right. */
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 44svh;
+    margin-inline: calc(-1 * var(--gutter));
+    background: var(--ink);
+    color: var(--paper);
+
+    @media (width > 900px) {
+      --edge: clamp(20px, 5svh, 56px);
+
+      order: 2;
+      top: var(--edge);
+      height: calc(100svh - var(--bar) - 2 * var(--edge));
+      margin-inline: 0 calc(-1 * var(--gutter));
+    }
+  }
+
+  .stage,
+  .contact {
+    /* Buttons there have ink text, and an ink outline would not be seen. */
+    :focus-visible {
+      outline-color: var(--paper);
+    }
+  }
+
+  .stage__screen {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    touch-action: pan-y;
+  }
+
+  .stage__line {
     display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 12px;
-    padding: 36px 28px;
-    background: var(--paper);
-    border-right: 1px solid var(--rule-soft);
-
-    &:nth-child(2n) {
-      border-right: none;
-    }
+    justify-content: space-between;
+    align-items: center;
+    gap: 2ch;
+    padding: 8px 16px;
+    color: var(--on-ink-soft);
+    font-size: var(--fs-small);
+    line-height: 1.5;
 
     @media (width > 900px) {
-      &:nth-child(2n) {
-        border-right: 1px solid var(--rule-soft);
-      }
-      &:last-child {
-        border-right: none;
-      }
+      padding: 12px 20px;
+    }
+  }
+  .stage__path {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .stage__tools {
+    display: flex;
+    gap: 1ch;
+    white-space: nowrap;
+
+    button {
+      margin-block: -5px;
+      padding: 5px 1ch;
+      background: var(--accent);
+      color: var(--ink);
+      font-weight: 700;
+      touch-action: none;
+      user-select: none;
+    }
+    button:hover {
+      background: var(--paper);
     }
   }
 
-  .stats__label {
-    font-size: var(--fs-mono-xs);
+  .project {
+    display: grid;
+    align-content: center;
+    padding-block: 48px;
+    scroll-margin-top: 44svh;
+
+    @media (width > 900px) {
+      scroll-margin-top: 16svh;
+
+      /* Room for the screen to show each one. */
+      .js & {
+        min-height: 58svh;
+      }
+    }
+
+    h3 {
+      font-size: var(--fs-title);
+      font-weight: 800;
+      letter-spacing: var(--tight);
+      line-height: 1.15;
+    }
+    h3 a {
+      text-decoration: none;
+    }
+    h3 a:hover {
+      box-shadow: 0.2em 0 0 var(--ink), -0.2em 0 0 var(--ink);
+    }
+    > p {
+      max-width: 52ch;
+      margin-top: 16px;
+    }
   }
 
-  /* Small inline links get vertical padding, which grows their tap area to
-     about 24px without moving the line. Same in the blocks below. */
-  .stats__label a {
-    padding-block: 5px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-
-    &:hover {
+  /* With the screen on, the project it is showing stands out. */
+  .js .work__list {
+    .project {
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+    .project.is-current {
       color: var(--ink);
     }
+    h3::before {
+      content: "> ";
+      content: "> " / "";
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      vertical-align: bottom;
+      white-space: pre;
+      transition: width 0.25s steps(2);
+    }
+    .is-current h3::before {
+      width: 1.15em;
+    }
   }
 
-  .stats__value {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    font-size: clamp(48px, 5vw, 72px);
-  }
-
-  .stats__unit {
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 14px;
-    letter-spacing: 0;
-  }
-
-  /* ========== section heading ========== */
-  .section-head {
+  .facts {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px 32px;
-    margin-bottom: 56px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .section-head__title {
-    font-size: clamp(40px, 5vw, 72px);
-  }
-
-  .section-head__aside {
-    letter-spacing: var(--track-md);
+    gap: 4px 3ch;
+    margin-top: 18px;
+    font-size: var(--fs-small);
 
     a {
-      padding-block: 5px;
-      color: var(--ink);
-      font-weight: 600;
-    }
-    a:hover {
-      text-decoration: underline;
+      padding-block: 4px;
     }
   }
 
-  /* ========== repository cards ========== */
-  /* Hover and the featured card invert the colours by swapping these three
-     local properties. Children only read them, so no child needs its own
-     :hover rule. */
-  .repo-card {
-    --card-bg: var(--paper);
-    --card-fg: var(--ink);
-    --card-muted: var(--muted);
-
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-height: 280px;
-    padding: 28px 20px 24px;
-    background: var(--card-bg);
-    color: var(--card-fg);
-    border-bottom: 1px solid var(--ink);
-    transition: background-color 0.25s ease, color 0.25s ease;
-
-    @media (width > 900px) {
-      padding: 36px 32px 28px;
-    }
-
-    /* Keyboard focus inverts the card like hover does, so the accent
-       outline always sits on ink, where it is visible. */
-    &:hover,
-    &:has(a:focus-visible) {
-      --card-bg: var(--ink);
-      --card-fg: var(--paper);
-      --card-muted: var(--on-ink-soft);
-    }
-
-    /* The whole card is the link's hit area, so show focus on the card. */
-    &:has(a:focus-visible) {
-      outline: 2px solid var(--accent);
-      outline-offset: -6px;
-    }
-  }
-
-  .repo-card__head {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .repo-card__title {
-    min-width: 0;
-    margin-right: auto;
-    overflow-wrap: break-word;  /* long repo names wrap instead of widening the card */
-    font-family: var(--sans);
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-
-    /* Stretched link: the title's link covers the whole card. */
-    a::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
-    a:focus-visible {
-      outline: none;
-    }
-
-    @media (width > 900px) {
-      font-size: 26px;
-    }
-  }
-
-  /* Links inside a card sit above the stretched title link, so they stay clickable. */
-  .repo-card__meta a {
-    position: relative;
-    z-index: 1;
-    padding-block: 5px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .repo-card__slash {
-    margin: 0 4px;
-    color: var(--card-muted);
-    font-weight: 300;
-  }
-
-  .repo-card__pin {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding-top: 4px;
-    color: var(--card-muted);
-    font-size: var(--fs-mono-xs);
-    white-space: nowrap;
-  }
-  .repo-card__pin::before {
-    content: "★";
-    color: var(--card-fg);
-  }
-
-  .repo-card__arrow {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    font-size: 14px;
-    transition: transform 0.25s ease;
-  }
-  .repo-card:hover .repo-card__arrow,
-  .repo-card:has(a:focus-visible) .repo-card__arrow {
-    transform: rotate(-45deg);
-  }
-
-  .repo-card__desc {
-    flex: 1;
-    color: var(--card-muted);
-    font-size: 15px;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-
-  .repo-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 22px;
-    margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px dashed color-mix(in oklab, currentColor 30%, transparent);
-    color: var(--card-muted);
-    font-size: var(--fs-mono-xs);
-    letter-spacing: var(--track-sm);
-  }
-
-  .repo-card__lang {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .repo-card__lang::before {
-    content: "";
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--lang, var(--muted));
-    outline: 1px solid var(--card-fg);
-    outline-offset: 2px;
-  }
-
-  /* Language colours, the same ones GitHub uses. One line per language. */
-  [data-lang="javascript"] { --lang: #f1e05a; }
-  [data-lang="typescript"] { --lang: #3178c6; }
-  [data-lang="python"] { --lang: #3572a5; }
-  [data-lang="java"] { --lang: #b07219; }
-  [data-lang="shell"] { --lang: #89e051; }
-  [data-lang="html"] { --lang: #e34c26; }
-  [data-lang="tex"] { --lang: #3d6117; }
-
-  /* ---------- featured card (full width, always inverted) ---------- */
-  .repo-card--featured {
-    --card-bg: var(--ink);
-    --card-fg: var(--paper);
-    --card-muted: var(--on-ink-soft);
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    align-items: end;
-    min-height: 320px;
-    border-top: 1px solid var(--ink);
-
-    @media (width > 900px) {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 64px;
-    }
-
-    .repo-card__pin {
-      margin-bottom: 18px;
-      padding-top: 0;
-    }
-    .repo-card__title {
-      font-family: var(--serif);
-      font-size: clamp(38px, 5vw, 64px);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-    }
-    .repo-card__desc {
-      max-width: 38ch;
-      margin-top: 18px;
-      font-size: 17px;
-    }
-    .repo-card__meta {
-      gap: 12px 18px;
-      padding-top: 0;
-      border-top: none;
-    }
-  }
-
-  .repo-card__cta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 32px;
-    font-family: var(--mono);
-    font-size: var(--fs-mono-sm);
-    text-transform: uppercase;
-    letter-spacing: var(--track-md);
-  }
-
-  /* ---------- grid of regular cards ---------- */
-  .repo-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-
-    @media (width > 900px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-
-      > .repo-card:nth-child(odd) {
-        border-right: 1px solid var(--ink);
-      }
-
-      /* An odd card count leaves the last card alone, so it takes the full row */
-      > .repo-card:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-        border-right: 0;
-      }
-    }
-  }
-
-  .work-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px 24px;
-    margin-top: 28px;
-    letter-spacing: var(--track-md);
-
-    a {
-      padding-block: 5px;
-    }
-    a:hover {
-      color: var(--ink);
-    }
+  .more {
+    margin-top: 40px;
   }
 
   /* ========== stack ========== */
   .stack {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
-    align-items: start;
+    gap: 72px;
 
     @media (width > 900px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 80px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 5vw, 88px);
     }
   }
 
-  .stack__heading {
-    margin-bottom: 24px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--rule-soft);
-    font-size: var(--fs-mono-xs);
-  }
+  /* The lines of tree are drawn with borders, because the font only has latin
+     characters. */
+  .tree {
+    line-height: 1.75;
 
-  /* The "//" prefix is decoration, so screen readers skip it (the second
-     content line gives it empty alt text). Same for the contact headings. */
-  .stack__heading::before,
-  .contact__heading::before {
-    content: "// ";
-    content: "// " / "";
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 36px;
-  }
-
-  .chip {
-    padding: 8px 14px;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    font-family: var(--mono);
-    font-size: var(--fs-mono-sm);
-    letter-spacing: var(--track-xs);
-    transition: background-color 0.2s ease, color 0.2s ease;
-
-    &:hover {
+    ul {
+      margin-left: 1ch;
+    }
+    ul > li {
+      position: relative;
+      padding-left: 4ch;
+    }
+    ul > li::before,
+    ul > li::after {
+      content: "";
+      position: absolute;
+      left: 0;
       background: var(--ink);
-      color: var(--paper);
+    }
+    ul > li::before {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+    ul > li:last-child::before {
+      bottom: 50%;
+    }
+    ul > li::after {
+      top: 50%;
+      width: 3ch;
+      height: 1px;
+    }
+    > li + li {
+      margin-top: 1lh;
+    }
+    strong {
+      padding-inline: 0.5ch;
+      margin-left: -0.5ch;
+      background: var(--accent);
+      font-weight: 700;
     }
   }
-  .chip--solid {
-    background: var(--ink);
-    color: var(--paper);
 
-    &:hover {
-      background: var(--paper);
-      color: var(--ink);
+  .man {
+    max-width: 78ch;
+
+    h3 {
+      margin-top: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    > p:not(.man__edge),
+    dl {
+      padding-left: 4ch;
+    }
+    dt {
+      font-weight: 700;
+    }
+    dt:not(:first-child) {
+      margin-top: 20px;
+    }
+    dd {
+      padding-left: 4ch;
+      color: var(--muted);
+
+      @media (width <= 900px) {
+        padding-left: 0;
+      }
     }
   }
-
-  .principle {
-    display: grid;
-    grid-template-columns: 60px 1fr;
-    gap: 24px;
-    align-items: baseline;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--rule-soft);
-
-    &:last-child {
-      border-bottom: none;
-    }
-  }
-
-  .principle__title {
-    margin-bottom: 6px;
-    font-size: 24px;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-  }
-
-  .principle__text {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-
-  /* ========== terminal ========== */
-  .terminal {
-    max-width: 880px;
-    margin: 0 auto;
-    overflow: hidden;
-    background: var(--ink);
-    color: var(--term-out);
-    border: 1px solid var(--ink);
-    border-radius: 4px;
-    box-shadow: 12px 12px 0 0 var(--ink);
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .terminal__bar {
+  .man__edge {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    background: var(--term-bar);
-    border-bottom: 1px solid var(--term-border);
+    justify-content: space-between;
   }
 
-  .terminal__dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--term-dot);
-  }
-
-  .terminal__title {
-    margin-left: 12px;
-    color: var(--term-title);
-    font-size: var(--fs-mono-xs);
-    letter-spacing: var(--track-sm);
-  }
-
-  /* A <pre>, so the spacing in index.html is the spacing on screen. Lines
-     never wrap, since wrapping breaks the hand-aligned columns. On narrow
-     screens the panel scrolls sideways instead (tabindex in the markup lets
-     keyboard users scroll it too). */
-  .terminal__body {
-    padding: 24px 20px 28px;
-    overflow-x: auto;
-    white-space: pre;
+  /* ========== about ========== */
+  .about {
+    display: grid;
+    gap: 72px;
 
     @media (width > 900px) {
-      padding: 28px 32px 36px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(32px, 5vw, 88px);
     }
   }
 
-  .terminal__prompt { color: var(--accent); }
-  .terminal__cmd { color: var(--paper); }
-  .terminal__arg { color: var(--term-arg); }
+  /* The graph of git log. The main line runs down the left and the summer in
+     Geneva leaves it and comes back. */
+  .log {
+    --lane: 26px;
+    --line: 3px;
 
-  .terminal__cursor {
-    display: inline-block;
-    width: 8px;
-    height: 16px;
-    margin-left: 2px;
-    vertical-align: -3px;
-    background: var(--accent);
-    animation: blink 1s steps(2) infinite;
+    @media (width > 900px) {
+      --lane: 40px;
+    }
+
+    > li {
+      position: relative;
+      padding: 0 0 44px calc(var(--lane) * 2);
+    }
+    > li::before {
+      content: "";
+      position: absolute;
+      top: 0.8em;
+      bottom: -0.8em;
+      left: 7px;
+      width: var(--line);
+      background: var(--ink);
+    }
+    > li:last-child::before {
+      display: none;
+    }
+    > li::after {
+      content: "";
+      position: absolute;
+      top: calc(0.8em - 8px);
+      left: 0;
+      width: 17px;
+      height: 17px;
+      background: var(--accent);
+      border: var(--line) solid var(--ink);
+    }
+    h3 {
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+    > li > p:last-child {
+      max-width: 58ch;
+      margin-top: 6px;
+    }
   }
 
-  @keyframes blink {
-    50% { opacity: 0; }
+  .log__ref {
+    span {
+      margin-left: 1ch;
+      color: var(--muted);
+    }
+  }
+
+  .log__side {
+    /* The branch itself hangs from the year, the first thing in the entry. */
+    .log__ref::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      bottom: 12px;
+      left: 7px;
+      width: var(--lane);
+      border: var(--line) solid var(--ink);
+      border-left: 0;
+      border-radius: 0 20px 20px 0;
+    }
+    &.log__side::after {
+      left: calc(var(--lane) - 3px);
+      background: var(--ink);
+    }
+  }
+
+  /* Browsers that can tie an animation to the scroll draw the lines as the
+     page moves. In the others they are already drawn. */
+  @supports (animation-timeline: view()) {
+    .js:not(.still) .log > li::before {
+      transform-origin: top;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+    .js:not(.still) .log__side .log__ref::before {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+  @keyframes grow {
+    from { scale: 1 0; }
+  }
+  @keyframes uncover {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+
+  .about__side .cmd:not(:first-child) {
+    margin-top: 72px;
+  }
+
+  .plain {
+    display: grid;
+    gap: 20px;
+
+    b {
+      display: block;
+    }
+  }
+
+  .folders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21ch, 1fr));
+    gap: 4px 2ch;
+    font-weight: 700;
   }
 
   /* ========== contact ========== */
   .contact {
-    margin-top: 80px;
-    padding: 140px 0 60px;
-    background: var(--ink);
-    color: var(--paper);
-  }
+    padding-top: calc(var(--section-pad) * 0.7);
 
-  .contact__label {
-    margin-bottom: 28px;
-    color: var(--on-ink-muted);
-  }
-
-  .contact__title {
-    margin-bottom: 56px;
-    font-size: clamp(72px, 11vw, 200px);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-  }
-
-  .contact__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 12px;
-    padding: 22px 28px;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: var(--track-md);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-    &:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 6px 6px 0 var(--accent);
+    a:hover {
+      background: var(--accent);
+      color: var(--ink);
     }
   }
 
-  .contact__arrow {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 14px;
+  .banner {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    height: clamp(170px, 34vw, 520px);
+    margin-inline: calc(-1 * var(--gutter));
   }
 
-  .contact__links {
+  .contact__body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    margin-top: 48px;
-    padding-top: 36px;
-    border-top: 1px solid var(--on-ink-rule);
+    gap: 48px;
+    margin-top: 40px;
 
     @media (width > 900px) {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(32px, 5vw, 88px);
     }
+  }
 
+  .contact__text {
+    max-width: 48ch;
+    font-size: var(--fs-lead);
+  }
+
+  .go {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 14px 24px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    .contact &:hover {
+      background: var(--paper);
+    }
+  }
+
+  .links {
+    li {
+      display: grid;
+      grid-template-columns: 11ch minmax(0, 1fr);
+      padding-block: 10px;
+      border-top: 1px solid var(--on-ink-rule);
+    }
+    span {
+      color: var(--on-ink-soft);
+    }
     a {
-      display: block;
-      padding: 6px 0;
-      font-family: var(--sans);
-      font-size: 18px;
-      letter-spacing: -0.01em;
+      justify-self: start;
       overflow-wrap: anywhere;
-
-      @media (width > 900px) {
-        font-size: 22px;
-      }
-    }
-    a:hover {
-      color: var(--accent);
     }
   }
 
-  .contact__heading {
-    margin-bottom: 18px;
-    color: var(--on-ink-muted);
-    font-size: var(--fs-mono-xs);
-  }
-
-  /* ========== footer ========== */
-  .footer {
+  .foot {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px 24px;
-    margin-top: 80px;
-    padding-top: 28px;
+    gap: 8px 32px;
+    margin-top: 72px;
+    padding-block: 24px;
     border-top: 1px solid var(--on-ink-rule);
-    color: var(--on-ink-muted);
-    font-size: var(--fs-mono-xs);
-    letter-spacing: var(--track-md);
+    color: var(--on-ink-soft);
+    font-size: var(--fs-small);
+  }
 
-    a {
-      padding-block: 5px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+  /* ========== shell ========== */
+  /* A split at the bottom of the window, over the status bar. */
+  .shell {
+    position: fixed;
+    inset: auto 0 calc(var(--bar) + env(safe-area-inset-bottom));
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    height: min(46svh, 440px);
+    padding: 16px var(--gutter);
+    overflow-y: auto;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 2px solid var(--accent);
+    font-size: 0.9375rem;
+    animation: rise 0.22s steps(8);
+
     a:hover {
-      color: var(--paper);
+      background: var(--accent);
+      color: var(--ink);
+    }
+  }
+  .still .shell {
+    animation: none;
+  }
+  @keyframes rise {
+    from { translate: 0 100%; }
+  }
+
+  .shell__out {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    p { min-height: 1lh; }
+    b { color: var(--accent); }
+    i { color: var(--on-ink-soft); font-style: normal; }
+
+    dl {
+      display: grid;
+      grid-template-columns: 8ch 11ch 1fr;
+    }
+  }
+  .shell__line {
+    display: flex;
+    gap: 1ch;
+
+    span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      outline: 0;
+      color: inherit;
+      caret-color: var(--accent);
+      caret-shape: block;
+      font: inherit;
+
+      /* iOS zooms into anything smaller. */
+      @media (width <= 900px) {
+        font-size: 1rem;
+      }
     }
   }
 
-  /* ========== legal pages (privacy/) ========== */
-  .legal__body {
-    max-width: 760px;
-    padding-top: 40px;
-    line-height: 1.65;
-    font-size: 17px;
+  /* ========== privacy/ and 404.html ========== */
+  .page {
+    max-width: calc(78ch + 2 * var(--gutter));
+    padding: clamp(32px, 6vw, 72px) var(--gutter) var(--section-pad);
 
+    h1 {
+      margin-bottom: 24px;
+      font-size: var(--fs-title);
+      font-weight: 800;
+      letter-spacing: var(--tight);
+      line-height: 1.15;
+    }
+    h2:not(.cmd) {
+      margin-top: 48px;
+      font-weight: 800;
+    }
     p + p,
+    h2 + p,
+    ul,
     ul + p {
-      margin-top: 16px;
+      margin-top: 14px;
     }
-    a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    a:hover {
-      color: var(--muted);
-    }
-    code {
-      font-family: var(--mono);
-      font-size: 0.85em;
-      padding: 1px 5px;
-      background: var(--paper-2);
-      border: 1px solid var(--rule-soft);
-    }
-  }
-
-  .legal__title {
-    margin-top: 18px;
-    font-size: clamp(48px, 9vw, 88px);
-  }
-
-  .legal__meta {
-    margin-top: 18px;
-    margin-bottom: 40px;
-  }
-
-  .legal__heading {
-    margin-top: 44px;
-    margin-bottom: 12px;
-    font-family: var(--serif);
-    font-size: 26px;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-  }
-
-  .legal__list {
-    margin-top: 12px;
-    display: grid;
-    gap: 10px;
-
     li {
-      padding-left: 18px;
-      position: relative;
+      margin-top: 10px;
+      padding-left: 3ch;
+      text-indent: -3ch;
     }
     li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--muted);
+      content: "-  ";
+      content: "-  " / "";
+      white-space: pre;
+    }
+    code {
+      font-weight: 700;
+      font-family: inherit;
+      overflow-wrap: anywhere;
     }
   }
 
-  .legal__back {
-    margin-top: 56px;
+  .stage--alone {
+    position: relative;
+    height: 60svh;
+    margin: 0;
+
+    @media (width > 900px) {
+      top: 0;
+      height: calc(100svh - var(--bar));
+      margin: 0;
+    }
   }
-
-  /* ========== not found (404.html) ========== */
-  .notfound {
-    padding-top: 160px;
-  }
-
-  .notfound__title {
-    margin-top: 18px;
-    font-size: clamp(56px, 10vw, 128px);
-    line-height: 0.95;
-  }
-
-  .notfound__term {
-    margin-top: 40px;
-    padding: 20px 24px;
-    overflow-x: auto;
-    background: var(--ink);
-    color: var(--term-out);
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .notfound__back {
-    margin-top: 40px;
-
-    a {
-      padding-block: 5px;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+  .lost {
+    @media (width > 900px) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
     }
   }
 }

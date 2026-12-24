@@ -14,34 +14,40 @@
        every URL here is absolute from the site root, unlike the other pages. -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <script type="module" src="/assets/js/site.js"></script>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <a class="topbar__brand" href="/">
-    <span class="topbar__mark" aria-hidden="true">D</span>
-    <span>DANGALCAN<span class="topbar__suffix">&nbsp;/&nbsp;404</span></span>
-  </a>
-  <nav class="topbar__nav" aria-label="Site">
-    <a href="/">Home</a>
-  </nav>
-</header>
+<nav class="bar" aria-label="Site">
+  <span class="bar__session" aria-hidden="true">[dangalcan]</span>
+  <ul class="bar__windows">
+    <li><a href="/"><span class="bar__index" aria-hidden="true">0:</span>home</a></li>
+    <li><a href="/#work"><span class="bar__index" aria-hidden="true">1:</span>work</a></li>
+    <li><a href="/#stack"><span class="bar__index" aria-hidden="true">2:</span>stack</a></li>
+    <li><a href="/#about"><span class="bar__index" aria-hidden="true">3:</span>about</a></li>
+    <li><a href="/#contact"><span class="bar__index" aria-hidden="true">4:</span>contact</a></li>
+  </ul>
+  <span class="bar__tools"></span>
+</nav>
 
-<main id="main">
-<section class="section notfound">
-  <div class="wrap">
-    <p class="label">// Error 404</p>
-    <h1 class="notfound__title display">Page <em>not found</em><span class="hero__stop">.</span></h1>
-    <pre class="notfound__term"><span class="terminal__prompt">$</span> cd <span class="terminal__arg">this-page</span>
-cd: no such file or directory</pre>
-    <p class="notfound__back label"><a href="/">← Back to dangalcan.com</a></p>
-  </div>
-</section>
+<main id="main" class="lost">
+<div class="page">
+  <p class="cmd" aria-hidden="true"><span class="cmd__at">~</span><span class="cmd__text">cd this-page</span></p>
+  <h1>Page not found</h1>
+  <p>cd: no such file or directory</p>
+  <p><a href="/">Back to dangalcan.com</a></p>
+</div>
+<div class="stage stage--alone" data-demo="lander" data-path="404" data-note="Something else to land on" hidden>
+  <p class="stage__line"><span class="stage__path"></span><span class="stage__count"></span></p>
+  <canvas class="stage__screen" aria-hidden="true"></canvas>
+  <p class="stage__line"><span class="stage__note"></span><span class="stage__tools"></span></p>
+</div>
 </main>
 
 </body>
