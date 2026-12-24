@@ -173,6 +173,13 @@ test('the shell reads the page', async ({ page }) => {
   await input.press('Enter');
   await expect(output.getByRole('link', { name: 'https://shoal.dangalcan.com' })).toBeVisible();
 
+  await run('clear');
+  await run('cat education.txt');
+  await expect(output).toContainText('PhD in Computer Engineering');
+  await expect(output).not.toContainText('Debate');
+  await run('cat beyond.txt');
+  await expect(output).toContainText('Debate');
+
   await run('<b>hi</b>');
   await expect(output).toContainText('command not found: <b>hi</b>');
 

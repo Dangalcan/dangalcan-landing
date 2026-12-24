@@ -41,16 +41,18 @@ export function shell({ fly, toggleMotion }) {
   // ---------- what there is to read ----------
   const projects = new Map([...document.querySelectorAll('.project')].map((article) => [article.id, article]));
   const sections = ['home', 'work', 'stack', 'about', 'contact'];
+  const list = (file) => document.querySelectorAll(`[data-file="${file}"] li`).forEach((item) => {
+    const title = item.querySelector('b');
+    print(loud(words(title)), ' ', words(item).slice(words(title).length));
+  });
   const texts = {
     'intro.txt': () => print(words(document.querySelector('.lede'))),
     'awards.txt': () => document.querySelectorAll('.awards li').forEach((item) => {
       const anchor = item.querySelector('a');
       print(loud(words(item.querySelector('b'))), '  ', link(anchor.href, words(anchor)), '  ', quiet(words(item.querySelector('span'))));
     }),
-    'education.txt': () => document.querySelectorAll('.plain li').forEach((item) => {
-      const title = item.querySelector('b');
-      print(loud(words(title)), ' ', words(item).slice(words(title).length));
-    }),
+    'education.txt': () => list('education.txt'),
+    'beyond.txt': () => list('beyond.txt'),
     'contact.txt': () => document.querySelectorAll('.links li').forEach((item) => {
       const anchor = item.querySelector('a');
       print(words(item.querySelector('span')).padEnd(10), link(anchor.href, anchor.href));
