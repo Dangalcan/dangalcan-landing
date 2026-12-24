@@ -73,8 +73,11 @@ page with reduced motion and without JavaScript. They look at behaviour and not 
 everything moves.
 
 `.github/workflows/browsers.yml` runs them on every pull request. Its reports, under *Artifacts* on
-the page of the run, have a picture of every section in every browser. To run them locally, with
-Node installed:
+the page of the run, have a picture of every section in every browser. WebKit runs on Linux and on
+macOS. GitHub is sometimes short of macOS machines and cancels that job before it starts, and then
+WebKit on Linux passing is enough to merge.
+
+To run the tests locally, with Node installed:
 
 ```bash
 cd tests

@@ -4,6 +4,10 @@ name: Test in browsers
 # desktop and on two emulated phones, and tries what it does. The tests are in
 # tests/. It runs on every pull request and never deploys anything.
 #
+# WebKit runs twice. On macOS it draws text and pictures the way Safari does,
+# but GitHub is sometimes short of those machines and cancels the job before it
+# starts. When that happens and WebKit on Linux passes, that is enough to merge.
+#
 # Each run keeps a report with a picture of every section in every browser, at
 # the bottom of its page under Artifacts.
 
@@ -27,10 +31,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Chromium, browser: chromium, projects: --project=chromium --project=android, os: ubuntu-latest }
-          - { name: Firefox, browser: firefox, projects: --project=firefox, os: ubuntu-latest }
-          # On macOS, where WebKit draws text and pictures the way Safari does.
-          - { name: WebKit, browser: webkit, projects: --project=webkit --project=iphone, os: macos-latest }
+          - { name: Chromium, browser: chromium, projects: --project=chromium --project=android, os: ubuntu-latest, report: chromium }
+          - { name: Firefox, browser: firefox, projects: --project=firefox, os: ubuntu-latest, report: firefox }
+          - { name: WebKit on Linux, browser: webkit, projects: --project=webkit --project=iphone, os: ubuntu-latest, report: webkit-linux }
+          - { name: WebKit on macOS, browser: webkit, projects: --project=webkit --project=iphone, os: macos-latest, report: webkit-macos }
     defaults:
       run:
         working-directory: tests
@@ -58,6 +62,6 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: report-${{ matrix.browser }}
+          name: report-${{ matrix.report }}
           path: tests/playwright-report
           retention-days: 14
